@@ -1,8 +1,9 @@
 from src.config import IDS_CULTURAS_ELEGIVEIS
-from src.higienizacao import parse_data
+from src.higienizacao import limpar_id, parse_data
 from src.validacao_atendimento import (
     auditar_atividade_produtiva,
     auditar_campos_obrigatorios,
+    auditar_campos_sim_nao,
     auditar_evidencias,
     eh_metodo_sefaz,
 )
@@ -56,13 +57,14 @@ def auditar_registro(
         return resultado
 
     # 3. Preenche dados do atendimento encontrado
-    resultado["COD_ATENDIMENTO"] = atendimento_alvo.get("codigo_atendimento", "")
+    resultado["COD_ATENDIMENTO"] = limpar_id(atendimento_alvo.get("codigo_atendimento", ""))
     data_atend = parse_data(atendimento_alvo.get("data_atendimento"))
     if data_atend:
         resultado[f"MES_{data_atend.month:02d}"] = 1
 
     # 4. Executa validações de conformidade em cascata
     erros.extend(auditar_campos_obrigatorios(atendimento_alvo))
+    erros.extend(auditar_campos_sim_nao(atendimento_alvo))
     erros.extend(auditar_atividade_produtiva(atendimento_alvo, culturas_validas))
     erros.extend(auditar_evidencias(atendimento_alvo))
     erros.extend(
