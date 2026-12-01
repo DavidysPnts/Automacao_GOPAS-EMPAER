@@ -43,3 +43,14 @@ CAMPOS_OBRIGATORIOS_ATENDIMENTO = [
 
 # Tolerância geográfica entre coordenada da propriedade e do atendimento (em metros)
 RAIO_TOLERANCIA_METROS = 1000.0  # Valor inicial provisório (1 km) para calibragem futura
+
+# Campos que exigem resposta estrita Sim ou Não (S/N)
+CAMPOS_SIM_NAO = [
+    "tem_isencao_icms",
+    "licenciamento_ambiental",
+    "outorga_agua",
+    "tarifa_verde",
+]
+
+# Valores aceito após normalizar_texto() (cobre Sim/Não com ou sem acento e qualquer capitalização)
+VALORES_VALIDOS_SIM_NAO = {"sim", "nao"}
