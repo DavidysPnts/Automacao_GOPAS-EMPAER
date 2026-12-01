@@ -1,8 +1,10 @@
 from src.config import (
     CAMPOS_OBRIGATORIOS_ATENDIMENTO,
+    CAMPOS_SIM_NAO,
     DATA_CORTE_CONTA_ENERGIA,
     IDS_CULTURAS_ELEGIVEIS,
     METODOS_VALIDOS_SEFAZ,
+    VALORES_VALIDOS_SIM_NAO
 )
 from src.higienizacao import limpar_id, normalizar_texto, parse_data
 
@@ -21,6 +23,16 @@ def auditar_campos_obrigatorios(atendimento: dict) -> list[str]:
             erros.append(f"Campo obrigatório '{campo}' em branco")
     return erros
 
+def auditar_campos_sim_nao(atendimento: dict) -> list[str]:
+    """Verifica se os campos (S/N) contêm apenas variações válidas de Sim ou Não."""
+    erros = []
+    for campo in CAMPOS_SIM_NAO:
+        valor = atendimento.get(campo)
+        if valor is None or str(valor).strip() == "":
+            continue  # Já capturado pelos campos obrigatórios
+        if normalizar_texto(valor) not in VALORES_VALIDOS_SIM_NAO:
+            erros.append(f"Valor inválido no campo '{campo}' ({valor}); esperado Sim ou Não")
+    return erros
 
 def auditar_atividade_produtiva(atendimento: dict, culturas_validas: set[str] = IDS_CULTURAS_ELEGIVEIS) -> list[str]:
     """
