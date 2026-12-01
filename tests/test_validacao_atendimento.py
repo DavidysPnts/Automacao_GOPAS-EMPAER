@@ -1,6 +1,7 @@
 from src.validacao_atendimento import (
     auditar_atividade_produtiva,
     auditar_campos_obrigatorios,
+    auditar_campos_sim_nao,
     auditar_evidencias,
     eh_metodo_sefaz,
 )
@@ -9,17 +10,18 @@ from src.validacao_atendimento import (
 def test_eh_metodo_sefaz():
     assert eh_metodo_sefaz("Acessou a propriedade (SEFAZ)") is True
     assert eh_metodo_sefaz("BENEFICIÁRIO NÃO ENCONTRADO (SEFAZ)") is True
-    assert eh_metodo_sefaz("Sem acesso a propriedade (SEFAZ)") is True
+    assert eh_metodo_sefaz("Sem acesso à propriedade (SEFAZ)") is True
     assert eh_metodo_sefaz("Visita Técnica Rotineira") is False
+    assert eh_metodo_sefaz("") is False
 
 
 def test_auditar_campos_obrigatorios():
     atendimento_completo = {
-        "atividade_produtiva": "1",
+        "atividade_produtiva": "297",
         "codigo_cliente": "1/123456-7",
         "tem_isencao_icms": "Sim",
-        "licenciamento_ambiental": "Não se aplica",
-        "outorga_agua": "Não se aplica",
+        "licenciamento_ambiental": "Não",
+        "outorga_agua": "Não",
         "tarifa_verde": "Não",
         "quantidade_medidores": 1,
     }
@@ -31,11 +33,43 @@ def test_auditar_campos_obrigatorios():
     assert "Campo obrigatório 'outorga_agua' em branco" in erros
     assert "Campo obrigatório 'tarifa_verde' em branco" in erros
 
+def test_auditar_campos_sim_nao():
+    # Variações aceitas de Sim/Não (com ou sem acento e caixa alta/baixa)
+    validos = {
+        "tem_isencao_icms": "Sim",
+        "licenciamento_ambiental": "não",
+        "outorga_agua": "NAO",
+        "tarifa_verde": "NÃO",
+    }
+    assert auditar_campos_sim_nao(validos) == []
+
+    # Campos vazios não duplicam erro dos campos obrigatórios
+    com_vazios = {
+        "tem_isencao_icms": "",
+        "licenciamento_ambiental": None,
+        "outorga_agua": "sim",
+        "tarifa_verde": "Nao",
+    }
+    assert auditar_campos_sim_nao(com_vazios) == []
+
+    # Rejeita abreviações isoladas ('S', 'N') ou texto inválido
+    invalidos = {
+        "tem_isencao_icms": "S",
+        "licenciamento_ambiental": "N",
+        "outorga_agua": "talvez",
+        "tarifa_verde": "Sim",
+    }
+    erros = auditar_campos_sim_nao(invalidos)
+    assert len(erros) == 3
+    assert "Valor inválido no campo 'tem_isencao_icms' (S); esperado Sim ou Não" in erros
+    assert "Valor inválido no campo 'licenciamento_ambiental' (N); esperado Sim ou Não" in erros
+    assert "Valor inválido no campo 'outorga_agua' (talvez); esperado Sim ou Não" in erros
 
 def test_auditar_atividade_produtiva():
     # ID '1' (Abacaxi) consta no JSON oficial
     assert auditar_atividade_produtiva({"atividade_produtiva": "1"}) == []
     assert auditar_atividade_produtiva({"atividade_produtiva": 1.0}) == []
+    assert auditar_atividade_produtiva({"atividade_produtiva": "297"}) == []
 
     # Exceção válida: '0' (aposentado rural / sem atividade)
     assert auditar_atividade_produtiva({"atividade_produtiva": "0"}) == []

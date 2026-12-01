@@ -3,15 +3,15 @@ from src.auditoria import auditar_registro
 
 def _atendimento_base_valido() -> dict:
     return {
-        "codigo_atendimento": "489210",
+        "codigo_atendimento": "489210.0",
         "metodo": "Acessou a propriedade (SEFAZ)",
         "codigo_cliente": "1/123456-7",
         "data_atendimento": "10/03/2026",
-        "atividade_produtiva": "1",
+        "atividade_produtiva": "297",
         "tem_isencao_icms": "Sim",
         "licenciamento_ambiental": "Não",
-        "outorga_agua": "Não",
-        "tarifa_verde": "Não",
+        "outorga_agua": "não",
+        "tarifa_verde": "NAO",
         "quantidade_medidores": 1,
         "tem_foto_medidor": True,
         "tem_foto_conta": True,
@@ -52,6 +52,7 @@ def test_auditar_registro_quarentena_preserva_observacao_original():
     atendimento_com_erro = dict(
         _atendimento_base_valido(),
         atividade_produtiva="99999",
+        outorga_agua="talvez",
         tem_foto_conta=False,
         observacao="Observação original do técnico",
     )
@@ -60,5 +61,6 @@ def test_auditar_registro_quarentena_preserva_observacao_original():
 
     assert res["aprovado"] is False
     assert "Observação original do técnico -" in res["OBSERVAÇÃO"]
+    assert "Valor inválido no campo 'outorga_agua' (talvez); esperado Sim ou Não" in res["MOTIVO_QUARENTENA"]
     assert "ID de cultura inexistente ou não elegível (99999)" in res["MOTIVO_QUARENTENA"]
     assert "Atendimento a partir de fev/2026 sem foto da conta de energia" in res["MOTIVO_QUARENTENA"]
