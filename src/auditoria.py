@@ -10,7 +10,7 @@ from src.validacao_atendimento import (
 from src.validacao_geolocalizacao import auditar_geolocalizacao
 from src.validacao_uc import validar_uc
 
-METODO_ACESSOU_PROPRIEDADE = "acessou propriedade (sefaz)"
+METODO_ACESSOU_PROPRIEDADE = "acessou a propriedade (sefaz)"
 
 def _consolidar_observacao(obs_original: str | None, erros: list[str]) -> str:
     """Preserva a observação original do atendimento e concatena os erros encontrados."""
@@ -84,7 +84,7 @@ def auditar_registro(
         obs_limpa = "Falta UF."
 
     # 6. Consolida observação e define roteamento
-    resultado["OBSERVAÇÃO"] = _consolidar_observacao(atendimento_alvo.get("observacao"), erros)
+    resultado["OBSERVAÇÃO"] = _consolidar_observacao(obs_limpa, erros)
     resultado["MOTIVO_QUARENTENA"] = " | ".join(erros)
     resultado["aprovado"] = len(erros) == 0
 

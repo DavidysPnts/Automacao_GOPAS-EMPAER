@@ -2,8 +2,8 @@ from pathlib import Path
 import pandas as pd
 from openpyxl.styles import PatternFill
 
-FILL_AZUL_CLARO = PatternFill(start_color="BDD7EE", end_color="BDD7E", fill_type="solid")
-FILL_VERMELHO_CLARO = PatternFill(start_color="FFC7CE", end_color="FFC7CE", fill_type="solid")
+FILL_AZUL_CLARO = PatternFill(start_color="00BDD7EE", end_color="00BDD7EE", fill_type="solid")
+FILL_VERMELHO_CLARO = PatternFill(start_color="00FFC7CE", end_color="00FFC7CE", fill_type="solid")
 
 def carregar_planilha_sefaz(caminho_arquivo: str | Path) -> list[dict]:
     """Lê a planilha Excel da SEFAZ e converte as linhas para uma lista de dicionários."""
