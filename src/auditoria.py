@@ -56,7 +56,7 @@ def auditar_registro(
             break
 
     if not atendimento_alvo:
-        erros.append("Nenhum atendimento (SEFAZ) encontrado para esta UC")
+        erros.append(MSG_ATENDIMENTO_NAO_ENCONTRADO)
         resultado["OBSERVAÇÃO"] = _consolidar_observacao(None, erros)
         resultado["MOTIVO_QUARENTENA"] = " | ".join(erros)
         resultado["aprovado"] = False
