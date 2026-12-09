@@ -9,7 +9,10 @@ def carregar_planilha_sefaz(caminho_arquivo: str | Path) -> list[dict]:
     """Lê a planilha Excel da SEFAZ e converte as linhas para uma lista de dicionários."""
     df = pd.read_excel(caminho_arquivo, dtype={"CPF/CNPJ": str, "UC DO CLIENTE": str})
     df = df.fillna("")
-    return df.to_dict(orient="records")
+    return [
+        {k: v.strip() if isinstance(v, str) else v for k, v in linha.items()}
+        for linha in df.to_dict(orient="records")
+    ]
 
 def _preparar_linha_exportacao(registro: dict, incluir_motivo: bool = False) -> dict:
     """Remove metadados internos (_*) e ajusta colunas padrão antes de montar o DataFrame."""
@@ -20,12 +23,33 @@ def _preparar_linha_exportacao(registro: dict, incluir_motivo: bool = False) -> 
         item.pop("MOTIVO_QUARENTENA", None)
     return item
 
+def _obter_colunas_ordenadas(rows_base: list[dict], incluir_motivo: bool = False) -> list[str]:
+    """Extrai a união ordenada das colunas do lote para manter cabeçalhos consistentes até em abas vazias."""
+    colunas: list[str] = []
+    vistas: set[str] = set()
+
+    for row in rows_base:
+        for chave in row:
+            if chave == "MOTIVO_QUARENTENA" and not incluir_motivo:
+                continue
+            if chave not in vistas:
+                vistas.add(chave)
+                colunas.append(chave)
+
+    if incluir_motivo and "MOTIVO_QUARENTENA" not in vistas:
+        colunas.append("MOTIVO_QUARENTENA")
+
+    return colunas
+
 def _aplicar_estilos_aba(ws, marcacoes: list[dict]) -> None:
     """
     Aplica formatação condicional por linha no worksheet do openpyxl:
     - Linha inteira vermelho claro se 'erro' for True.
     - Célula 'UNIDADE_FAMILIAR' azul claro se 'azul_uf' for True (e sem erro na linha).
     """
+    if not marcacoes or ws.max_row < 2:
+        return
+    
     headers = {cell.value: idx for idx, cell in enumerate(ws[1], start=1)}
     col_uf = headers.get("UNIDADE_FAMILIAR")
     max_col = ws.max_column
@@ -70,17 +94,21 @@ def exportar_resultado_auditoria(registros_auditados: list[dict], caminho_saida:
             validados_rows.append(_preparar_linha_exportacao(reg, incluir_motivo=False))
             validados_marks.append(mark)
 
+    colunas_sem_motivo = _obter_colunas_ordenadas(completa_rows, incluir_motivo=False)
+    colunas_com_motivo = _obter_colunas_ordenadas(completa_rows, incluir_motivo=True)
+
     abas = [
-        ("PLANILHA_COMPLETA", completa_rows, completa_marks),
-        ("VALIDADOS", validados_rows, validados_marks),
-        ("SEM_UF", sem_uf_rows, sem_uf_marks),
-        ("REVISAO_MANUAL", revisao_rows, revisao_marks),
+        ("PLANILHA_COMPLETA", completa_rows, completa_marks, colunas_sem_motivo),
+        ("VALIDADOS", validados_rows, validados_marks, colunas_sem_motivo),
+        ("SEM_UF", sem_uf_rows, sem_uf_marks, colunas_com_motivo),
+        ("REVISAO_MANUAL", revisao_rows, revisao_marks, colunas_com_motivo),
     ]
 
     caminho_saida = Path(caminho_saida)
     caminho_saida.parent.mkdir(parents=True, exist_ok=True)
 
     with pd.ExcelWriter(caminho_saida, engine="openpyxl") as writer:
-        for nome_aba, rows, marks in abas:
-            pd.DataFrame(rows).to_excel(writer, sheet_name=nome_aba, index=False)
+        for nome_aba, rows, marks, colunas in abas:
+            df_aba = pd.DataFrame(rows, columns=colunas) if colunas else pd.DataFrame(rows)
+            df_aba.to_excel(writer, sheet_name=nome_aba, index=False)
             _aplicar_estilos_aba(writer.sheets[nome_aba], marks)
