@@ -1,4 +1,6 @@
+from collections.abc import Callable
 from src.config import IDS_CULTURAS_ELEGIVEIS
+from src.extracao_substituicao import extrair_dados_substituto
 from src.higienizacao import limpar_cpf_cnpj, limpar_id, normalizar_texto, parse_data
 from src.validacao_atendimento import (
     auditar_atividade_produtiva,
@@ -11,6 +13,7 @@ from src.validacao_geolocalizacao import auditar_geolocalizacao
 from src.validacao_uc import validar_uc
 
 METODO_ACESSOU_PROPRIEDADE = "acessou a propriedade (sefaz)"
+MSG_ATENDIMENTO_NAO_ENCONTRADO = "Nenhum atendimento (SEFAZ) encontrado para esta UC"
 
 def _consolidar_observacao(obs_original: str | None, erros: list[str]) -> str:
     """Preserva a observação original do atendimento e concatena os erros encontrados."""
@@ -89,6 +92,109 @@ def auditar_registro(
     resultado["aprovado"] = len(erros) == 0
 
     return resultado
+
+def gerar_registro_substituto(
+    linha_titular: dict,
+    dados_substituto_extraidos: dict,
+    dados_uf_substituto: dict,
+    dados_beneficiario_substituto: dict,
+    atendimentos_substituto: list[dict],
+    culturas_validas: set[str] = IDS_CULTURAS_ELEGIVEIS,
+) -> dict | None:
+    """
+    Cria e audita a linha do substituto quando há atendimento (SEFAZ) registrado
+    para o CPF extraído na MESMA UC do titular falecido.
+    Caso o atendimento do substituto seja em outra UC (ou inexistente), retorna None.
+    """
+    cpf_substituto = limpar_cpf_cnpj(dados_substituto_extraidos.get("cpf"))
+    if not cpf_substituto:
+        return None
+
+    uc_titular = linha_titular.get("UC DO CLIENTE")
+    tem_atendimento_mesma_uc = any(
+        eh_metodo_sefaz(atend.get("metodo", "")) and validar_uc(uc_titular, atend.get("codigo_cliente", ""))
+        for atend in atendimentos_substituto
+    )
+    if not tem_atendimento_mesma_uc:
+        return None
+
+    nome_substituto = (
+        dados_substituto_extraidos.get("nome")
+        or str(dados_beneficiario_substituto.get("nome", "")).strip().upper()
+    )
+
+    linha_base_substituto = {
+        "UC DO CLIENTE": uc_titular,
+        "NOME/RAZÃO SOCIAL": nome_substituto,
+        "TIPO PESSOA": "FÍSICA",
+        "CPF/CNPJ": cpf_substituto,
+        "REGIONAL": linha_titular.get("REGIONAL", ""),
+        "MUNICÍPIO": linha_titular.get("MUNICÍPIO", ""),
+    }
+
+    registro_substituto = auditar_registro(
+        linha_planilha=linha_base_substituto,
+        dados_uf=dados_uf_substituto,
+        dados_beneficiario=dados_beneficiario_substituto,
+        atendimentos=atendimentos_substituto,
+        culturas_validas=culturas_validas,
+    )
+    registro_substituto["_eh_substituto"] = True
+    return registro_substituto
+
+
+def processar_lote_auditoria(
+    itens_lote: list[dict],
+    consultar_substituto_fn: Callable[[str], tuple[dict, dict, list[dict]] | None] | None = None,
+    culturas_validas: set[str] = IDS_CULTURAS_ELEGIVEIS,
+) -> list[dict]:
+    """
+    Executa a auditoria em lote:
+    1. Audita cada linha original;
+    2. Se a observação indicar falecimento/substituição e o substituto possuir atendimento
+       na mesma UC, insere a linha auditada do substituto logo abaixo do titular;
+    3. Aplica a regra de deduplicação de Unidade Familiar no lote expandido.
+    """
+    registros_expandidos: list[dict] = []
+
+    for item in itens_lote:
+        linha = item["linha_planilha"]
+        registro_titular = auditar_registro(
+            linha_planilha=linha,
+            dados_uf=item.get("dados_uf", {}),
+            dados_beneficiario=item.get("dados_beneficiario", {}),
+            atendimentos=item.get("atendimentos", []),
+            culturas_validas=culturas_validas,
+        )
+        registros_expandidos.append(registro_titular)
+
+        if consultar_substituto_fn is None:
+            continue
+
+        dados_sub = extrair_dados_substituto(
+            observacao=registro_titular.get("OBSERVAÇÃO", ""),
+            cpf_titular=linha.get("CPF/CNPJ", ""),
+        )
+        if not dados_sub:
+            continue
+
+        contexto_sub = consultar_substituto_fn(dados_sub["cpf"])
+        if not contexto_sub:
+            continue
+
+        dados_uf_sub, dados_benef_sub, atendimentos_sub = contexto_sub
+        registro_sub = gerar_registro_substituto(
+            linha_titular=registro_titular,
+            dados_substituto_extraidos=dados_sub,
+            dados_uf_substituto=dados_uf_sub,
+            dados_beneficiario_substituto=dados_benef_sub,
+            atendimentos_substituto=atendimentos_sub,
+            culturas_validas=culturas_validas,
+        )
+        if registro_sub is not None:
+            registros_expandidos.append(registro_sub)
+
+    return aplicar_regra_duplicidade_uf(registros_expandidos)
 
 def aplicar_regra_duplicidade_uf(registros_auditados: list[dict]) -> list[dict]:
     """
