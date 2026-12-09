@@ -25,7 +25,6 @@ STOPWORDS_ANTES_NOME = {
 
 REGEX_CPF = re.compile(r"\b(\d{3}\.?\d{3}\.?\d{3}-?\d{2})\b")
 
-
 def _validar_cpf(cpf_limpo: str) -> bool:
     if len(cpf_limpo) != 11 or not cpf_limpo.isdigit():
         return False
@@ -40,7 +39,6 @@ def _validar_cpf(cpf_limpo: str) -> bool:
     soma2 = sum(int(cpf_limpo[i]) * (11 - i) for i in range(10))
     dv2 = (soma2 * 10 % 11) % 10
     return dv2 == int(cpf_limpo[10])
-
 
 def _extrair_nome_proximo(trecho_antes_cpf: str, trecho_depois_cpf: str) -> str:
     # 1. Tenta extrair palavras consecutivas que formam nome próprio imediatamente antes do CPF
@@ -101,7 +99,6 @@ def _extrair_nome_proximo(trecho_antes_cpf: str, trecho_depois_cpf: str) -> str:
         return " ".join(tokens_depois).upper()
 
     return ""
-
 
 def extrair_dados_substituto(observacao: str, cpf_titular: str = "") -> dict | None:
     """

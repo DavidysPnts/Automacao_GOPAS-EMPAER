@@ -142,7 +142,6 @@ def gerar_registro_substituto(
     registro_substituto["_eh_substituto"] = True
     return registro_substituto
 
-
 def processar_lote_auditoria(
     itens_lote: list[dict],
     consultar_substituto_fn: Callable[[str], tuple[dict, dict, list[dict]] | None] | None = None,

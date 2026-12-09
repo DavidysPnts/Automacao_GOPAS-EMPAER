@@ -1,4 +1,8 @@
-from src.auditoria import aplicar_regra_duplicidade_uf, auditar_registro
+from src.auditoria import (
+    aplicar_regra_duplicidade_uf,
+    auditar_registro,
+    processar_lote_auditoria,
+)
 
 def _atendimento_base_valido() -> dict:
     return {
@@ -113,3 +117,105 @@ def test_aplicar_regra_duplicidade_uf():
     assert processados[2]["_pintar_uf_azul"] is False
     assert processados[3]["UNIDADE_FAMILIAR"] == 0
     assert processados[3]["_pintar_uf_azul"] is False
+
+def test_processar_lote_auditoria_insere_substituto_na_mesma_uc():
+    linha_titular = {
+        "UC DO CLIENTE": "1019114",
+        "NOME/RAZÃO SOCIAL": "TITULAR FALECIDO EXEMPLO",
+        "TIPO PESSOA": "FÍSICA",
+        "CPF/CNPJ": "11122233396",
+        "REGIONAL": "JOAO PESSOA",
+        "MUNICÍPIO": "CABEDELO",
+    }
+    atend_titular = dict(
+        _atendimento_base_valido(),
+        codigo_cliente="1/1019114-0",
+        observacao="Falecido. Quem assumiu a propriedade foi o filho Joao Carlos Silva CPF - 444.555.666-19.",
+    )
+
+    def consultar_substituto(cpf: str):
+        assert cpf == "44455566619"
+        uf_sub = {"existe": True, "extensionista": "Carlos Extensionista"}
+        benef_sub = {"nome": "JOAO CARLOS SILVA", "coordenadas": (-7.1195, -34.8450)}
+        atend_sub = [
+            dict(
+                _atendimento_base_valido(),
+                codigo_atendimento="500111",
+                codigo_cliente="1/1019114-0",
+                observacao="Substituindo TITULAR FALECIDO EXEMPLO (11122233396).",
+            )
+        ]
+        return uf_sub, benef_sub, atend_sub
+
+    saida = processar_lote_auditoria(
+        itens_lote=[
+            {
+                "linha_planilha": linha_titular,
+                "dados_uf": {"existe": False},
+                "dados_beneficiario": {"coordenadas": (-7.1195, -34.8450)},
+                "atendimentos": [atend_titular],
+            }
+        ],
+        consultar_substituto_fn=consultar_substituto,
+    )
+
+    assert len(saida) == 2
+
+    # Linha 0: titular falecido preservado com UF=0
+    assert saida[0]["CPF/CNPJ"] == "11122233396"
+    assert saida[0]["UNIDADE_FAMILIAR"] == 0
+    assert "Falecido." in saida[0]["OBSERVAÇÃO"]
+
+    # Linha 1: substituto inserido logo abaixo com mesma UC, Regional e Município
+    assert saida[1]["_eh_substituto"] is True
+    assert saida[1]["UC DO CLIENTE"] == "1019114"
+    assert saida[1]["NOME/RAZÃO SOCIAL"] == "JOAO CARLOS SILVA"
+    assert saida[1]["TIPO PESSOA"] == "FÍSICA"
+    assert saida[1]["CPF/CNPJ"] == "44455566619"
+    assert saida[1]["REGIONAL"] == "JOAO PESSOA"
+    assert saida[1]["MUNICÍPIO"] == "CABEDELO"
+    assert saida[1]["UNIDADE_FAMILIAR"] == 1
+    assert saida[1]["EXTENSIONISTA"] == "Carlos Extensionista"
+    assert saida[1]["COD_ATENDIMENTO"] == "500111"
+
+def test_processar_lote_auditoria_ignora_substituto_de_outra_uc():
+    linha_titular = {
+        "UC DO CLIENTE": "1019114",
+        "NOME/RAZÃO SOCIAL": "TITULAR FALECIDO EXEMPLO",
+        "TIPO PESSOA": "FÍSICA",
+        "CPF/CNPJ": "11122233396",
+        "REGIONAL": "JOAO PESSOA",
+        "MUNICÍPIO": "CABEDELO",
+    }
+    atend_titular = dict(
+        _atendimento_base_valido(),
+        codigo_cliente="1/1019114-0",
+        observacao="Falecido. Quem assumiu a propriedade foi o filho Joao Carlos Silva CPF - 444.555.666-19.",
+    )
+
+    def consultar_substituto_outra_uc(cpf: str):
+        uf_sub = {"existe": True, "extensionista": "Carlos Extensionista"}
+        benef_sub = {"nome": "JOAO CARLOS SILVA", "coordenadas": (-7.1195, -34.8450)}
+        atend_sub = [
+            dict(
+                _atendimento_base_valido(),
+                codigo_cliente="9999999",  # UC diferente da 1019114
+            )
+        ]
+        return uf_sub, benef_sub, atend_sub
+
+    saida = processar_lote_auditoria(
+        itens_lote=[
+            {
+                "linha_planilha": linha_titular,
+                "dados_uf": {"existe": False},
+                "dados_beneficiario": {"coordenadas": (-7.1195, -34.8450)},
+                "atendimentos": [atend_titular],
+            }
+        ],
+        consultar_substituto_fn=consultar_substituto_outra_uc,
+    )
+
+    assert len(saida) == 1
+    assert saida[0]["CPF/CNPJ"] == "11122233396"
+    assert "Falecido." in saida[0]["OBSERVAÇÃO"]
