@@ -41,7 +41,7 @@ def auditar_registro(
 
     # 1. Aba Unidade Familiar
     tem_uf = bool(dados_uf.get("existe"))
-    resultado["UNIDADE_FAMILIAR"] = 1 if tem_uf else 0
+    resultado["CADASTRO UNIDADE FAMILIAR"] = 1 if tem_uf else 0
     resultado["EXTENSIONISTA"] = dados_uf.get("extensionista", "")
     resultado["_tem_uf"] = tem_uf
     resultado["_pintar_uf_azul"] = False
@@ -57,16 +57,17 @@ def auditar_registro(
 
     if not atendimento_alvo:
         erros.append(MSG_ATENDIMENTO_NAO_ENCONTRADO)
+        resultado["ATENDIMENTO"] = resultado.get("ATENDIMENTO", "")
         resultado["OBSERVAÇÃO"] = _consolidar_observacao(None, erros)
         resultado["MOTIVO_QUARENTENA"] = " | ".join(erros)
         resultado["aprovado"] = False
         return resultado
 
     # 3. Preenche dados do atendimento encontrado
-    resultado["COD_ATENDIMENTO"] = limpar_id(atendimento_alvo.get("codigo_atendimento"))
+    resultado["ATENDIMENTO"] = limpar_id(atendimento_alvo.get("codigo_atendimento"))
     data_atend = parse_data(atendimento_alvo.get("data_atendimento"))
     if data_atend:
-        resultado[f"MES_{data_atend.month:02d}"] = 1
+        resultado["_mes_atendimento"] = f"{data_atend.year}-{data_atend.month:02d}"
 
     # 4. Executa validações de conformidade em cascata
     erros.extend(auditar_campos_obrigatorios(atendimento_alvo))
@@ -198,7 +199,7 @@ def processar_lote_auditoria(
 def aplicar_regra_duplicidade_uf(registros_auditados: list[dict]) -> list[dict]:
     """
     Percorre o lote em ordem: se o mesmo CPF/CNPJ aparecer mais de uma vez e tiver UF,
-    mantém UNIDADE_FAMILIAR = 1 apenas na primeira ocorrência e marca as demais com 0
+    mantém CADASTRO UNIDADE FAMILIAR = 1 apenas na primeira ocorrência e marca as demais com 0
     e '_pintar_uf_azul = True'. Beneficiários sem UF mantêm 0 sem pintura azul.
     """
     cpfs_com_uf_vistos: set[str] = set()
@@ -207,18 +208,18 @@ def aplicar_regra_duplicidade_uf(registros_auditados: list[dict]) -> list[dict]:
     for reg in registros_auditados:
         item = dict(reg)
         cpf = limpar_cpf_cnpj(item.get("CPF/CNPJ"))
-        tem_uf = bool(item.get("_tem_uf", item.get("UNIDADE_FAMILIAR") == 1))
+        tem_uf = bool(item.get("_tem_uf", item.get("CADASTRO UNIDADE FAMILIAR") == 1))
 
         if tem_uf and cpf:
             if cpf in cpfs_com_uf_vistos:
-                item["UNIDADE_FAMILIAR"] = 0
+                item["CADASTRO UNIDADE FAMILIAR"] = 0
                 item["_pintar_uf_azul"] = True
             else:
                 cpfs_com_uf_vistos.add(cpf)
-                item["UNIDADE_FAMILIAR"] = 1
+                item["CADASTRO UNIDADE FAMILIAR"] = 1
                 item["_pintar_uf_azul"] = False
         else:
-            item["UNIDADE_FAMILIAR"] = 0
+            item["CADASTRO UNIDADE FAMILIAR"] = 0
             item["_pintar_uf_azul"] = False
 
         saida.append(item)
