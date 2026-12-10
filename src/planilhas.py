@@ -139,7 +139,7 @@ def exportar_resultado_auditoria(registros_auditados: list[dict], caminho_saida:
         completa_marks.append(mark)
 
         if not tem_uf:
-            sem_uf_rows.append(_montar_linha_oficial(reg, incluir_motivo=not aprovado))
+            sem_uf_rows.append(_montar_linha_oficial(reg, incluir_motivo=True))
             sem_uf_marks.append(mark)
 
         if not aprovado:
