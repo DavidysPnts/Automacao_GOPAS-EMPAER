@@ -1,14 +1,19 @@
 from openpyxl import load_workbook
 import pandas as pd
-from src.planilhas import carregar_planilha_sefaz, exportar_resultado_auditoria
+from src.planilhas import (
+    CABECALHOS_OFICIAIS_COM_MOTIVO,
+    CABECALHOS_OFICIAIS_SEM_MOTIVO,
+    carregar_planilha_sefaz,
+    exportar_resultado_auditoria,
+)
 
 def test_carregar_e_exportar_planilha_sefaz(tmp_path):
     arquivo_entrada = tmp_path / "entrada_sefaz.xlsx"
     df_inicial = pd.DataFrame([
-        {"UC DO CLIENTE": "123456", "CPF/CNPJ": "11122233344", "NOME": "Produtor A"},
-        {"UC DO CLIENTE": "123457", "CPF/CNPJ": "11122233344", "NOME": "Produtor A"},
-        {"UC DO CLIENTE": "654321", "CPF/CNPJ": "55566677788", "NOME": "Produtor B"},
-        {"UC DO CLIENTE": "987654", "CPF/CNPJ": "99988877766", "NOME": "Produtor C"},
+        {"UC DO CLIENTE": "123456", "CPF/CNPJ": "11122233344", "NOME/RAZÃO SOCIAL": "Produtor A"},
+        {"UC DO CLIENTE": "123457", "CPF/CNPJ": "11122233344", "NOME/RAZÃO SOCIAL": "Produtor A"},
+        {"UC DO CLIENTE": "654321", "CPF/CNPJ": "55566677788", "NOME/RAZÃO SOCIAL": "Produtor B"},
+        {"UC DO CLIENTE": "987654", "CPF/CNPJ": "99988877766", "NOME/RAZÃO SOCIAL": "Produtor C"},
     ])
     df_inicial.to_excel(arquivo_entrada, index=False)
 
@@ -20,7 +25,9 @@ def test_carregar_e_exportar_planilha_sefaz(tmp_path):
         # 1. Aprovado com UF (1ª ocorrência)
         {
             **linhas[0],
-            "UNIDADE_FAMILIAR": 1,
+            "CADASTRO UNIDADE FAMILIAR": 1,
+            "ATENDIMENTO": "1001",
+            "_mes_atendimento": "2024-11",
             "_tem_uf": True,
             "_pintar_uf_azul": False,
             "aprovado": True,
@@ -30,7 +37,9 @@ def test_carregar_e_exportar_planilha_sefaz(tmp_path):
         # 2. Aprovado com UF duplicada (2ª ocorrência -> UF=0 e célula azul claro)
         {
             **linhas[1],
-            "UNIDADE_FAMILIAR": 0,
+            "CADASTRO UNIDADE FAMILIAR": 0,
+            "ATENDIMENTO": "1002",
+            "_mes_atendimento": "2025-11",
             "_tem_uf": True,
             "_pintar_uf_azul": True,
             "aprovado": True,
@@ -40,7 +49,9 @@ def test_carregar_e_exportar_planilha_sefaz(tmp_path):
         # 3. Sem UF aprovado (vai para PLANILHA_COMPLETA e SEM_UF, mas não para VALIDADOS)
         {
             **linhas[2],
-            "UNIDADE_FAMILIAR": 0,
+            "CADASTRO UNIDADE FAMILIAR": 0,
+            "ATENDIMENTO": "1003",
+            "_mes_atendimento": "2026-03",
             "_tem_uf": False,
             "_pintar_uf_azul": False,
             "aprovado": True,
@@ -50,7 +61,9 @@ def test_carregar_e_exportar_planilha_sefaz(tmp_path):
         # 4. Com erro técnico e com UF (vai para PLANILHA_COMPLETA e REVISAO_MANUAL em vermelho)
         {
             **linhas[3],
-            "UNIDADE_FAMILIAR": 1,
+            "CADASTRO UNIDADE FAMILIAR": 1,
+            "ATENDIMENTO": "1004",
+            "_mes_atendimento": "2026-02",
             "_tem_uf": True,
             "_pintar_uf_azul": False,
             "aprovado": False,
@@ -65,41 +78,41 @@ def test_carregar_e_exportar_planilha_sefaz(tmp_path):
     wb = load_workbook(arquivo_saida)
     assert wb.sheetnames == ["PLANILHA_COMPLETA", "VALIDADOS", "SEM_UF", "REVISAO_MANUAL"]
 
-    df_completa = pd.read_excel(arquivo_saida, sheet_name="PLANILHA_COMPLETA")
-    df_validados = pd.read_excel(arquivo_saida, sheet_name="VALIDADOS")
-    df_sem_uf = pd.read_excel(arquivo_saida, sheet_name="SEM_UF")
-    df_revisao = pd.read_excel(arquivo_saida, sheet_name="REVISAO_MANUAL")
-
-    # PLANILHA_COMPLETA tem todos os 4 registros e nenhuma coluna interna
-    assert len(df_completa) == 4
-    assert "MOTIVO_QUARENTENA" not in df_completa.columns
-    assert "CORREÇÃO REGIONAL" in df_completa.columns
-    assert not any(col.startswith("_") for col in df_completa.columns)
-
-    # VALIDADOS tem os 2 aprovados com UF
-    assert len(df_validados) == 2
-
-    # SEM_UF tem o registro sem UF
-    assert len(df_sem_uf) == 1
-    assert df_sem_uf.loc[0, "OBSERVAÇÃO"] == "Falta UF."
-
-    # REVISAO_MANUAL tem o registro com erro técnico
-    assert len(df_revisao) == 1
-    assert df_revisao.loc[0, "MOTIVO_QUARENTENA"] == "Ausência da foto do medidor"
-
-    # Verifica estilos na aba PLANILHA_COMPLETA
     ws_completa = wb["PLANILHA_COMPLETA"]
-    headers = {cell.value: idx for idx, cell in enumerate(ws_completa[1], start=1)}
-    col_uf = headers["UNIDADE_FAMILIAR"]
-    col_nome = headers["NOME"]
+    cabecalho_gerado = [cell.value for cell in ws_completa[1]]
+    assert cabecalho_gerado == CABECALHOS_OFICIAIS_SEM_MOTIVO
 
-    # Linha 3 do Excel (2º registro -> UF duplicada): UF azul claro, outras células sem preenchimento
+    # Coluna 10 = NOVEMBRO (2024); Coluna 22 = NOVEMBRO (2025); Coluna 26 = março 2026
+    assert ws_completa.cell(row=1, column=10).value == "NOVEMBRO"
+    assert ws_completa.cell(row=2, column=10).value == 1
+    assert ws_completa.cell(row=2, column=22).value is None
+
+    assert ws_completa.cell(row=1, column=22).value == "NOVEMBRO"
+    assert ws_completa.cell(row=3, column=22).value == 1
+    assert ws_completa.cell(row=3, column=10).value is None
+
+    assert ws_completa.cell(row=1, column=26).value == "março 2026"
+    assert ws_completa.cell(row=4, column=26).value == 1
+
+    # Fonte vermelha no cabeçalho OBSERVAÇÃO (coluna 36)
+    col_obs = 36
+    assert ws_completa.cell(row=1, column=col_obs).value == "OBSERVAÇÃO"
+    assert ws_completa.cell(row=1, column=col_obs).font.color.rgb == "FFFF0000"
+
+    # CADASTRO UNIDADE FAMILIAR (coluna 8): azul claro na linha 3 (UF duplicada)
+    col_uf = 8
+    col_nome = 2
     assert ws_completa.cell(row=3, column=col_uf).fill.start_color.rgb == "00BDD7EE"
     assert ws_completa.cell(row=3, column=col_nome).fill.fill_type is None
 
-    # Linha 5 do Excel (4º registro -> erro técnico): linha inteira vermelho claro
+    # Linha 5 (erro técnico): linha inteira vermelho claro
     assert ws_completa.cell(row=5, column=col_uf).fill.start_color.rgb == "00FFC7CE"
     assert ws_completa.cell(row=5, column=col_nome).fill.start_color.rgb == "00FFC7CE"
+
+    # Conferência de quantidade de linhas nas abas secundárias
+    assert wb["VALIDADOS"].max_row == 3  # cabeçalho + 2 aprovados com UF
+    assert wb["SEM_UF"].max_row == 2     # cabeçalho + 1 sem UF
+    assert wb["REVISAO_MANUAL"].max_row == 2  # cabeçalho + 1 com erro
 
 def test_exportar_preserva_cabecalho_em_abas_vazias_e_linha_substituto(tmp_path):
     registros_auditados = [
@@ -107,7 +120,7 @@ def test_exportar_preserva_cabecalho_em_abas_vazias_e_linha_substituto(tmp_path)
             "UC DO CLIENTE": "1019114",
             "CPF/CNPJ": "11122233396",
             "NOME/RAZÃO SOCIAL": "TITULAR FALECIDO",
-            "UNIDADE_FAMILIAR": 0,
+            "CADASTRO UNIDADE FAMILIAR": 0,
             "_tem_uf": False,
             "_pintar_uf_azul": False,
             "aprovado": True,
@@ -117,7 +130,7 @@ def test_exportar_preserva_cabecalho_em_abas_vazias_e_linha_substituto(tmp_path)
             "UC DO CLIENTE": "1019114",
             "CPF/CNPJ": "44455566619",
             "NOME/RAZÃO SOCIAL": "JOAO CARLOS SILVA",
-            "UNIDADE_FAMILIAR": 1,
+            "CADASTRO UNIDADE FAMILIAR": 1,
             "_tem_uf": True,
             "_pintar_uf_azul": False,
             "_eh_substituto": True,
@@ -132,10 +145,7 @@ def test_exportar_preserva_cabecalho_em_abas_vazias_e_linha_substituto(tmp_path)
     wb = load_workbook(arquivo_saida)
     ws_revisao = wb["REVISAO_MANUAL"]
 
-    # Mesmo sem registros com erro, REVISAO_MANUAL mantém o cabeçalho completo
-    cabecalho_revisao = [cell.value for cell in ws_revisao[1]]
-    assert "UC DO CLIENTE" in cabecalho_revisao
-    assert "MOTIVO_QUARENTENA" in cabecalho_revisao
+    assert [cell.value for cell in ws_revisao[1]] == CABECALHOS_OFICIAIS_COM_MOTIVO
     assert ws_revisao.max_row == 1
 
     # Linha do substituto na PLANILHA_COMPLETA não recebe pintura extra

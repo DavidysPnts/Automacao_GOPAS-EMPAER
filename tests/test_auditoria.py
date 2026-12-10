@@ -23,19 +23,19 @@ def _atendimento_base_valido() -> dict:
     }
 
 def test_auditar_registro_aprovado():
-    linha = {"UC DO CLIENTE": "123456", "CPF/CNPJ": "11122233344", "NOME": "João Silva"}
+    linha = {"UC DO CLIENTE": "123456", "CPF/CNPJ": "11122233344", "NOME/RAZÃO SOCIAL": "João Silva"}
     uf = {"existe": True, "extensionista": "Maria Técnica"}
     benef = {"coordenadas": (-7.1195, -34.8450)}
 
     res = auditar_registro(linha, uf, benef, [_atendimento_base_valido()])
 
     assert res["aprovado"] is True
-    assert res["UNIDADE_FAMILIAR"] == 1
+    assert res["CADASTRO UNIDADE FAMILIAR"] == 1
     assert res["_tem_uf"] is True
     assert res["_pintar_uf_azul"] is False
     assert res["EXTENSIONISTA"] == "Maria Técnica"
-    assert res["COD_ATENDIMENTO"] == "489210"
-    assert res["MES_03"] == 1
+    assert res["ATENDIMENTO"] == "489210"
+    assert res["_mes_atendimento"] == "2026-03"
     assert res["OBSERVAÇÃO"] == "Produtor regularizado."
     assert res["MOTIVO_QUARENTENA"] == ""
 
@@ -46,7 +46,7 @@ def test_auditar_registro_sem_atendimento_sefaz():
     res = auditar_registro(linha, {"existe": False}, {}, [atendimento_nao_sefaz])
 
     assert res["aprovado"] is False
-    assert res["UNIDADE_FAMILIAR"] == 0
+    assert res["CADASTRO UNIDADE FAMILIAR"] == 0
     assert res["_tem_uf"] is False
     assert "Nenhum atendimento (SEFAZ) encontrado" in res["MOTIVO_QUARENTENA"]
 
@@ -76,7 +76,7 @@ def test_auditar_registro_sem_uf_insere_falta_uf_quando_obs_vazia():
     atend_sem_obs = dict(_atendimento_base_valido(), observacao="")
     res_auto = auditar_registro(linha, {"existe": False}, benef, [atend_sem_obs])
     assert res_auto["aprovado"] is True
-    assert res_auto["UNIDADE_FAMILIAR"] == 0
+    assert res_auto["CADASTRO UNIDADE FAMILIAR"] == 0
     assert res_auto["_tem_uf"] is False
     assert res_auto["OBSERVAÇÃO"] == "Falta UF."
 
@@ -96,26 +96,26 @@ def test_auditar_registro_sem_uf_insere_falta_uf_quando_obs_vazia():
 
 def test_aplicar_regra_duplicidade_uf():
     registros = [
-        {"CPF/CNPJ": "111.222.333-44", "UNIDADE_FAMILIAR": 1, "_tem_uf": True, "_pintar_uf_azul": False},
-        {"CPF/CNPJ": "11122233344", "UNIDADE_FAMILIAR": 1, "_tem_uf": True, "_pintar_uf_azul": False},
-        {"CPF/CNPJ": "999.888.777-66", "UNIDADE_FAMILIAR": 0, "_tem_uf": False, "_pintar_uf_azul": False},
-        {"CPF/CNPJ": "99988877766", "UNIDADE_FAMILIAR": 0, "_tem_uf": False, "_pintar_uf_azul": False},
+        {"CPF/CNPJ": "111.222.333-44", "CADASTRO UNIDADE FAMILIAR": 1, "_tem_uf": True, "_pintar_uf_azul": False},
+        {"CPF/CNPJ": "11122233344", "CADASTRO UNIDADE FAMILIAR": 1, "_tem_uf": True, "_pintar_uf_azul": False},
+        {"CPF/CNPJ": "999.888.777-66", "CADASTRO UNIDADE FAMILIAR": 0, "_tem_uf": False, "_pintar_uf_azul": False},
+        {"CPF/CNPJ": "99988877766", "CADASTRO UNIDADE FAMILIAR": 0, "_tem_uf": False, "_pintar_uf_azul": False},
     ]
 
     processados = aplicar_regra_duplicidade_uf(registros)
 
     # 1ª ocorrência com UF: mantém 1 e sem azul
-    assert processados[0]["UNIDADE_FAMILIAR"] == 1
+    assert processados[0]["CADASTRO UNIDADE FAMILIAR"] == 1
     assert processados[0]["_pintar_uf_azul"] is False
 
     # 2ª ocorrência com UF: vira 0 e marca pintura azul
-    assert processados[1]["UNIDADE_FAMILIAR"] == 0
+    assert processados[1]["CADASTRO UNIDADE FAMILIAR"] == 0
     assert processados[1]["_pintar_uf_azul"] is True
 
     # Ocorrências sem UF: todas 0 e sem pintura azul
-    assert processados[2]["UNIDADE_FAMILIAR"] == 0
+    assert processados[2]["CADASTRO UNIDADE FAMILIAR"] == 0
     assert processados[2]["_pintar_uf_azul"] is False
-    assert processados[3]["UNIDADE_FAMILIAR"] == 0
+    assert processados[3]["CADASTRO UNIDADE FAMILIAR"] == 0
     assert processados[3]["_pintar_uf_azul"] is False
 
 def test_processar_lote_auditoria_insere_substituto_na_mesma_uc():
@@ -163,7 +163,7 @@ def test_processar_lote_auditoria_insere_substituto_na_mesma_uc():
 
     # Linha 0: titular falecido preservado com UF=0
     assert saida[0]["CPF/CNPJ"] == "11122233396"
-    assert saida[0]["UNIDADE_FAMILIAR"] == 0
+    assert saida[0]["CADASTRO UNIDADE FAMILIAR"] == 0
     assert "Falecido." in saida[0]["OBSERVAÇÃO"]
 
     # Linha 1: substituto inserido logo abaixo com mesma UC, Regional e Município
@@ -174,9 +174,9 @@ def test_processar_lote_auditoria_insere_substituto_na_mesma_uc():
     assert saida[1]["CPF/CNPJ"] == "44455566619"
     assert saida[1]["REGIONAL"] == "JOAO PESSOA"
     assert saida[1]["MUNICÍPIO"] == "CABEDELO"
-    assert saida[1]["UNIDADE_FAMILIAR"] == 1
+    assert saida[1]["CADASTRO UNIDADE FAMILIAR"] == 1
     assert saida[1]["EXTENSIONISTA"] == "Carlos Extensionista"
-    assert saida[1]["COD_ATENDIMENTO"] == "500111"
+    assert saida[1]["ATENDIMENTO"] == "500111"
 
 def test_processar_lote_auditoria_ignora_substituto_de_outra_uc():
     linha_titular = {
