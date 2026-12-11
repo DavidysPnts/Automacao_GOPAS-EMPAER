@@ -4,6 +4,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CAMINHO_CULTURAS_JSON = BASE_DIR / "data" / "referencia" / "culturas_elegiveis.json"
+CAMINHO_ESCRITORIOS_JSON = BASE_DIR / "data" / "referencia" / "escritorios_empaer.json"
 
 def _carregar_culturas_elegiveis() -> dict[str, str]:
     """Lê o JSON de referência e retorna {id_cultura: nome} apenas das culturas ativas."""
@@ -43,6 +44,7 @@ CAMPOS_OBRIGATORIOS_ATENDIMENTO = [
 
 # Tolerância geográfica entre coordenada da propriedade e do atendimento (em metros)
 RAIO_TOLERANCIA_METROS = 1000.0  # Valor inicial provisório (1 km) para calibragem futura
+RAIO_ESCRITORIO_METROS = 100.0  # Raio máximo de proximidade permitida em relação a escritórios/regionais
 
 # Campos que exigem resposta estrita Sim ou Não (S/N)
 CAMPOS_SIM_NAO = [
