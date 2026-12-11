@@ -1,0 +1,1426 @@
+[
+  {
+    "nome_escritorio": "Bernardino Batista",
+    "regiao": "Cajazeiras",
+    "municipio": "Bernardino Batista",
+    "latitude": -6.452324379710644,
+    "longitude": -38.550475177426904,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Bom Jesus",
+    "regiao": "Cajazeiras",
+    "municipio": "Bom Jesus",
+    "latitude": -6.815027279586164,
+    "longitude": -38.65496562024982,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Bonito de Santa Fé",
+    "regiao": "Cajazeiras",
+    "municipio": "Bonito de Santa Fé",
+    "latitude": -7.315801496844259,
+    "longitude": -38.51874930674938,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Cachoeira dos Indios",
+    "regiao": "Cajazeiras",
+    "municipio": "Cachoeira dos Índios",
+    "latitude": -6.925705229358288,
+    "longitude": -38.674037677919586,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Cajazeiras",
+    "regiao": "Cajazeiras",
+    "municipio": "Cajazeiras",
+    "latitude": -6.8932278238800615,
+    "longitude": -38.54323027607038,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Carrapateira",
+    "regiao": "Cajazeiras",
+    "municipio": "Carrapateira",
+    "latitude": -7.0388646855238495,
+    "longitude": -38.34413732024661,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Monte Horebe",
+    "regiao": "Cajazeiras",
+    "municipio": "Monte Horebe",
+    "latitude": -7.214949507988536,
+    "longitude": -38.58653737791523,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Poço de José de Moura",
+    "regiao": "Cajazeiras",
+    "municipio": "Poço de José de Moura",
+    "latitude": -6.572984735641704,
+    "longitude": -38.510785933746384,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Santa Helena",
+    "regiao": "Cajazeiras",
+    "municipio": "Santa Helena",
+    "latitude": -6.721088425947419,
+    "longitude": -38.64102389141548,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "São João do Rio do Peixe",
+    "regiao": "Cajazeiras",
+    "municipio": "São João do Rio do Peixe",
+    "latitude": -6.732538631712686,
+    "longitude": -38.44864842025108,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "São José de Piranhas",
+    "regiao": "Cajazeiras",
+    "municipio": "São José de Piranhas",
+    "latitude": -7.11853550858307,
+    "longitude": -38.49921032024536,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Triunfo",
+    "regiao": "Cajazeiras",
+    "municipio": "Triunfo",
+    "latitude": -6.578448171330063,
+    "longitude": -38.59894920676016,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Alcantil",
+    "regiao": "Campina Grande",
+    "municipio": "Alcantil",
+    "latitude": -7.739717059477609,
+    "longitude": -36.074754260715274,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Aroeiras",
+    "regiao": "Campina Grande",
+    "municipio": "Aroeiras",
+    "latitude": -7.546799045619309,
+    "longitude": -35.70896891387042,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Barra de Santana",
+    "regiao": "Campina Grande",
+    "municipio": "Barra de Santana",
+    "latitude": -7.523796553815344,
+    "longitude": -35.99217317791052,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Barra de São Miguel",
+    "regiao": "Campina Grande",
+    "municipio": "Barra de São Miguel",
+    "latitude": -7.752619646115791,
+    "longitude": -36.32138801838646,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Boa Vista",
+    "regiao": "Campina Grande",
+    "municipio": "Boa Vista",
+    "latitude": -7.263588453469921,
+    "longitude": -36.240243435585874,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Boqueirão",
+    "regiao": "Campina Grande",
+    "municipio": "Boqueirão",
+    "latitude": -7.481032354796921,
+    "longitude": -36.12877212023989,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Cabaceiras",
+    "regiao": "Campina Grande",
+    "municipio": "Cabaceiras",
+    "latitude": -7.493603722852541,
+    "longitude": -36.28863039140415,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Campina Grande",
+    "regiao": "Campina Grande",
+    "municipio": "Campina Grande",
+    "latitude": -7.261279065315757,
+    "longitude": -35.88755100490076,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Caturite",
+    "regiao": "Campina Grande",
+    "municipio": "Caturité",
+    "latitude": -7.419725295630831,
+    "longitude": -36.02074664907671,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Fagundes",
+    "regiao": "Campina Grande",
+    "municipio": "Fagundes",
+    "latitude": -7.358365180759202,
+    "longitude": -35.786425389556705,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Gado Bravo",
+    "regiao": "Campina Grande",
+    "municipio": "Gado Bravo",
+    "latitude": -7.582177711693733,
+    "longitude": -35.79146182023847,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Lagoa Seca",
+    "regiao": "Campina Grande",
+    "municipio": "Lagoa Seca",
+    "latitude": -7.157068507140217,
+    "longitude": -35.85378033558753,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Massaranduba",
+    "regiao": "Campina Grande",
+    "municipio": "Massaranduba",
+    "latitude": -7.179977911670514,
+    "longitude": -35.73434686257327,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Natuba",
+    "regiao": "Campina Grande",
+    "municipio": "Natuba",
+    "latitude": -7.640455223440838,
+    "longitude": -35.55267058454645,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Olivedos",
+    "regiao": "Campina Grande",
+    "municipio": "Olivedos",
+    "latitude": -6.990586634913114,
+    "longitude": -36.24401006599498,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Pocinhos",
+    "regiao": "Campina Grande",
+    "municipio": "Pocinhos",
+    "latitude": -7.214998971284266,
+    "longitude": -35.92055706257272,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Queimadas",
+    "regiao": "Campina Grande",
+    "municipio": "Queimadas",
+    "latitude": -7.364268545618068,
+    "longitude": -35.903605920241695,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Riacho de Santo Antonio",
+    "regiao": "Campina Grande",
+    "municipio": "Riacho de Santo Antônio",
+    "latitude": -7.693705279536482,
+    "longitude": -36.15650228955173,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Santa Cecília",
+    "regiao": "Campina Grande",
+    "municipio": "Santa Cecília",
+    "latitude": -7.7451348802456295,
+    "longitude": -35.879122891400236,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "São Domingos do Cariri",
+    "regiao": "Campina Grande",
+    "municipio": "São Domingos do Cariri",
+    "latitude": -7.6320274827580326,
+    "longitude": -36.431472876059495,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Serra Redonda",
+    "regiao": "Campina Grande",
+    "municipio": "Serra Redonda",
+    "latitude": -7.185456512181063,
+    "longitude": -35.68052964723067,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Umbuzeiro",
+    "regiao": "Campina Grande",
+    "municipio": "Umbuzeiro",
+    "latitude": -7.696482108711435,
+    "longitude": -35.663806811600466,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Belém do Brejo do Cruz",
+    "regiao": "Catolé do Rocha",
+    "municipio": "Belém do Brejo do Cruz",
+    "latitude": -6.189678235436129,
+    "longitude": -37.537128206765416,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Bom Sucesso",
+    "regiao": "Catolé do Rocha",
+    "municipio": "Bom Sucesso",
+    "latitude": -6.4454546511332635,
+    "longitude": -37.930123962583686,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Brejo do Cruz",
+    "regiao": "Catolé do Rocha",
+    "municipio": "Brejo do Cruz",
+    "latitude": -6.348885411154711,
+    "longitude": -37.498585449092,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Brejo dos Santos",
+    "regiao": "Catolé do Rocha",
+    "municipio": "Brejo dos Santos",
+    "latitude": -6.376321881862313,
+    "longitude": -37.828170676077825,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Jericó",
+    "regiao": "Catolé do Rocha",
+    "municipio": "Jericó",
+    "latitude": -6.552317200855782,
+    "longitude": -37.80600132025359,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Mato Grosso",
+    "regiao": "Catolé do Rocha",
+    "municipio": "Mato Grosso",
+    "latitude": -6.540950900563337,
+    "longitude": -37.71224890491116,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Riacho dos Cavalos",
+    "regiao": "Catolé do Rocha",
+    "municipio": "Riacho dos Cavalos",
+    "latitude": -6.43760524751316,
+    "longitude": -37.651728560734426,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "São Bento",
+    "regiao": "Catolé do Rocha",
+    "municipio": "São Bento",
+    "latitude": -6.487026630518707,
+    "longitude": -37.45080113374758,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "São José do Brejo do Cruz",
+    "regiao": "Catolé do Rocha",
+    "municipio": "São José do Brejo do Cruz",
+    "latitude": -6.213080509081019,
+    "longitude": -37.35221384724432,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Alagoa Grande",
+    "regiao": "Guarabira",
+    "municipio": "Alagoa Grande",
+    "latitude": -7.038441481280759,
+    "longitude": -35.632631460725804,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Alagoinha",
+    "regiao": "Guarabira",
+    "municipio": "Alagoinha",
+    "latitude": -7.038195352723789,
+    "longitude": -35.63256797138302,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Araçagi",
+    "regiao": "Guarabira",
+    "municipio": "Araçagi",
+    "latitude": -6.850219509468559,
+    "longitude": -35.37748069326321,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Belém",
+    "regiao": "Guarabira",
+    "municipio": "Belém",
+    "latitude": -6.699615426298224,
+    "longitude": -35.53650380490894,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Caiçara",
+    "regiao": "Guarabira",
+    "municipio": "Caiçara",
+    "latitude": -6.614252585524204,
+    "longitude": -35.46790793374577,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Duas Estradas",
+    "regiao": "Guarabira",
+    "municipio": "Duas Estradas",
+    "latitude": -6.6858372082595325,
+    "longitude": -35.418150720251724,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Cuitegi",
+    "regiao": "Guarabira",
+    "municipio": "Cuitegi",
+    "latitude": -6.896141459101058,
+    "longitude": -35.525218491412964,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Guarabira",
+    "regiao": "Guarabira",
+    "municipio": "Guarabira",
+    "latitude": -6.846752946712545,
+    "longitude": -35.4880942337425,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Itapororoca",
+    "regiao": "Guarabira",
+    "municipio": "Itapororoca",
+    "latitude": -6.834409893813241,
+    "longitude": -35.28213716072882,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Jacaraú",
+    "regiao": "Guarabira",
+    "municipio": "Jacaraú",
+    "latitude": -6.624389592053788,
+    "longitude": -35.2879475625812,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Juarez Távora",
+    "regiao": "Guarabira",
+    "municipio": "Juarez Távora",
+    "latitude": -7.170030158170388,
+    "longitude": -35.591770407947955,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Lagoa de Dentro",
+    "regiao": "Guarabira",
+    "municipio": "Lagoa de Dentro",
+    "latitude": -7.072630895252581,
+    "longitude": -35.976354574515675,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Logradouro",
+    "regiao": "Guarabira",
+    "municipio": "Logradouro",
+    "latitude": -6.614278491028322,
+    "longitude": -35.44233255491005,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Mulungu",
+    "regiao": "Guarabira",
+    "municipio": "Mulungu",
+    "latitude": -7.0313555819146245,
+    "longitude": -35.46506286257543,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Pedro Régis",
+    "regiao": "Guarabira",
+    "municipio": "Pedro Régis",
+    "latitude": -6.639066971165951,
+    "longitude": -35.2926322644306,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Pilõezinhos",
+    "regiao": "Guarabira",
+    "municipio": "Pilõezinhos",
+    "latitude": -6.844895498245849,
+    "longitude": -35.53150670490692,
+    "tipo": "escritorio"
+  },
+  {
+    "nome_escritorio": "Pirpirituba",
+    "regiao": "Guarabira",
+    "municipio": "Pirpirituba",
+    "latitude": -6.783272020097362,
+    "longitude": -35.496229062579005,
+    "tipo": "escritorio"
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Serra da Raiz",
+    "regiao": "Guarabira",
+    "municipio": "Serra da Raiz",
+    "latitude": -6.686700343794523,
+    "longitude": -35.44183400490907
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Sertãozinho",
+    "regiao": "Guarabira",
+    "municipio": "Sertãozinho",
+    "latitude": -6.749767595735838,
+    "longitude": -35.44093426442889
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Itabaiana",
+    "regiao": "Itabaiana",
+    "municipio": "Itabaiana",
+    "latitude": -7.3300416930459935,
+    "longitude": -35.336549120242346
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Inga",
+    "regiao": "Itabaiana",
+    "municipio": "Ingá",
+    "latitude": -7.291070408977068,
+    "longitude": -35.61096693188652
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Itatuba",
+    "regiao": "Itabaiana",
+    "municipio": "Itatuba",
+    "latitude": -7.378082712574319,
+    "longitude": -35.625164804899036
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Juripiranga",
+    "regiao": "Itabaiana",
+    "municipio": "Juripiranga",
+    "latitude": -7.370176309606066,
+    "longitude": -35.23887810763315
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Mogeiro",
+    "regiao": "Itabaiana",
+    "municipio": "Mogeiro",
+    "latitude": -7.305839449429311,
+    "longitude": -35.476577833735675
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Pilar",
+    "regiao": "Itabaiana",
+    "municipio": "Pilar",
+    "latitude": -7.265894407978989,
+    "longitude": -35.259911161897364
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Salgado de São Felix",
+    "regiao": "Itabaiana",
+    "municipio": "Salgado de São Félix",
+    "latitude": -7.355593400717071,
+    "longitude": -35.434751747228084
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São Miguel de Taipu",
+    "regiao": "Itabaiana",
+    "municipio": "São Miguel de Taipu",
+    "latitude": -7.2483808739592535,
+    "longitude": -35.209501860722824
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Pedras de Fogo",
+    "regiao": "Itabaiana",
+    "municipio": "Pedras de Fogo",
+    "latitude": -7.402247840702153,
+    "longitude": -35.11682692024113
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São José dos Ramos",
+    "regiao": "Itabaiana",
+    "municipio": "São José dos Ramos",
+    "latitude": -7.248210715312909,
+    "longitude": -35.37943472024345
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Gurinhém",
+    "regiao": "Itabaiana",
+    "municipio": "Gurinhém",
+    "latitude": -7.1257393437034215,
+    "longitude": -35.42508746257401
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Caldas Brandão",
+    "regiao": "Itabaiana",
+    "municipio": "Caldas Brandão",
+    "latitude": -7.102771780156559,
+    "longitude": -35.3253498673439
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Riachão do Bacamarte",
+    "regiao": "Itabaiana",
+    "municipio": "Riachão do Bacamarte",
+    "latitude": -7.247276061841878,
+    "longitude": -35.66810288105011
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Aguiar",
+    "regiao": "Itaporanga",
+    "municipio": "Aguiar",
+    "latitude": -7.093536265206777,
+    "longitude": -38.167660047231955
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Boa Ventura",
+    "regiao": "Itaporanga",
+    "municipio": "Boa Ventura",
+    "latitude": -7.420133173827861,
+    "longitude": -38.21801042024092
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Conceição",
+    "regiao": "Itaporanga",
+    "municipio": "Conceição",
+    "latitude": -7.554088970903,
+    "longitude": -38.50615626256759
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Coremas",
+    "regiao": "Itaporanga",
+    "municipio": "Coremas",
+    "latitude": -7.018797775887317,
+    "longitude": -37.94640440490437
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Rio Tinto",
+    "regiao": "João Pessoa",
+    "municipio": "Rio Tinto",
+    "latitude": -6.837864130056681,
+    "longitude": -35.12172097899407
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Curral Velho",
+    "regiao": "Itaporanga",
+    "municipio": "Curral Velho",
+    "latitude": -7.536248241609629,
+    "longitude": -38.19776102023921
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Diamante",
+    "regiao": "Itaporanga",
+    "municipio": "Diamante",
+    "latitude": -7.425630782356104,
+    "longitude": -38.265397677912205
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Emas",
+    "regiao": "Itaporanga",
+    "municipio": "Emas",
+    "latitude": -7.10605873579073,
+    "longitude": -37.715753633738736
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Ibiara",
+    "regiao": "Itaporanga",
+    "municipio": "Ibiara",
+    "latitude": -7.500287614674144,
+    "longitude": -38.402166649075276
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Igaracy",
+    "regiao": "Itaporanga",
+    "municipio": "Igaracy",
+    "latitude": -7.180926408090289,
+    "longitude": -38.150368147693584
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Itaporanga",
+    "regiao": "Itaporanga",
+    "municipio": "Itaporanga",
+    "latitude": -7.317607097875902,
+    "longitude": -38.14216143373567
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Nova Olinda",
+    "regiao": "Itaporanga",
+    "municipio": "Nova Olinda",
+    "latitude": -7.478506353260024,
+    "longitude": -38.04150583373314
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Olho D'Agua",
+    "regiao": "Itaporanga",
+    "municipio": "Olho d'Água",
+    "latitude": -7.230271750678967,
+    "longitude": -37.74811230215025
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Pedra Branca",
+    "regiao": "Itaporanga",
+    "municipio": "Pedra Branca",
+    "latitude": -7.427045681309294,
+    "longitude": -38.069926115830796
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Piancó",
+    "regiao": "Itaporanga",
+    "municipio": "Piancó",
+    "latitude": -7.198816286285478,
+    "longitude": -37.92888380675126
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Santa Inês",
+    "regiao": "Itaporanga",
+    "municipio": "Santa Inês",
+    "latitude": -7.62533779785174,
+    "longitude": -38.558899077152326
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Santana de Mangueira",
+    "regiao": "Itaporanga",
+    "municipio": "Santana de Mangueira",
+    "latitude": -7.552615370070181,
+    "longitude": -38.333381649074674
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Santana dos Garrotes",
+    "regiao": "Itaporanga",
+    "municipio": "Santana dos Garrotes",
+    "latitude": -7.383647154711319,
+    "longitude": -37.989710847227705
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São José de Caiana",
+    "regiao": "Itaporanga",
+    "municipio": "São José de Caiana",
+    "latitude": -7.250817761119833,
+    "longitude": -38.30098948955839
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Serra Grande",
+    "regiao": "Itaporanga",
+    "municipio": "Serra Grande",
+    "latitude": -7.216307408849502,
+    "longitude": -38.369298162572754
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Alhandra",
+    "regiao": "João Pessoa",
+    "municipio": "Alhandra",
+    "latitude": -7.42439013710379,
+    "longitude": -34.9103964914052
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Bayeux",
+    "regiao": "João Pessoa",
+    "municipio": "Bayeux",
+    "latitude": -7.137211501676514,
+    "longitude": -34.925542777982436
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Baía da Traição",
+    "regiao": "João Pessoa",
+    "municipio": "Baía da Traição",
+    "latitude": -6.686164931871303,
+    "longitude": -34.94195840490895
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Caaporã",
+    "regiao": "João Pessoa",
+    "municipio": "Caaporã",
+    "latitude": -7.515059975550872,
+    "longitude": -34.91258297606137
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Cabedelo",
+    "regiao": "João Pessoa",
+    "municipio": "Cabedelo",
+    "latitude": -7.040840332594403,
+    "longitude": -34.845506035268905
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Capim",
+    "regiao": "João Pessoa",
+    "municipio": "Capim",
+    "latitude": -6.920075378205017,
+    "longitude": -35.173247106755234
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Conde",
+    "regiao": "João Pessoa",
+    "municipio": "Conde",
+    "latitude": -7.2604206081303255,
+    "longitude": -34.908573106750325
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Cruz do Espírito Santo",
+    "regiao": "João Pessoa",
+    "municipio": "Cruz do Espírito Santo",
+    "latitude": -7.1416374353075565,
+    "longitude": -35.09296510675194
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Cuité de Mamanguape",
+    "regiao": "João Pessoa",
+    "municipio": "Cuité de Mamanguape",
+    "latitude": -6.910845371874001,
+    "longitude": -35.21358690490594
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Curral de Cima",
+    "regiao": "João Pessoa",
+    "municipio": "Curral de Cima",
+    "latitude": -6.71812881413343,
+    "longitude": -35.26682749141552
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "João Pessoa",
+    "regiao": "João Pessoa",
+    "municipio": "João Pessoa",
+    "latitude": -7.04350694955711,
+    "longitude": -34.84610643344947
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Lucena",
+    "regiao": "João Pessoa",
+    "municipio": "Lucena",
+    "latitude": -6.90023391727021,
+    "longitude": -34.86954743374181
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Mamanguape",
+    "regiao": "João Pessoa",
+    "municipio": "Mamanguape",
+    "latitude": -6.831485423965727,
+    "longitude": -35.115660547235755
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Marcação",
+    "regiao": "João Pessoa",
+    "municipio": "Marcação",
+    "latitude": -6.7696337187003595,
+    "longitude": -35.013961520344424
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Mari",
+    "regiao": "João Pessoa",
+    "municipio": "Mari",
+    "latitude": -7.05757620437499,
+    "longitude": -35.31293643373931
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Pitimbu",
+    "regiao": "João Pessoa",
+    "municipio": "Pitimbu",
+    "latitude": -7.47857612843418,
+    "longitude": -34.81227199140441
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Mataraca",
+    "regiao": "João Pessoa",
+    "municipio": "Mataraca",
+    "latitude": -6.994596568372173,
+    "longitude": -34.83324462024724
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Riachão do Poço",
+    "regiao": "João Pessoa",
+    "municipio": "Riachão do Poço",
+    "latitude": -7.14554129977863,
+    "longitude": -35.26388563863876
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Santa Rita",
+    "regiao": "João Pessoa",
+    "municipio": "Santa Rita",
+    "latitude": -7.1274385446886,
+    "longitude": -34.98053956257399
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Sapé",
+    "regiao": "João Pessoa",
+    "municipio": "Sapé",
+    "latitude": -7.036889763758983,
+    "longitude": -35.224166320857854
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Sobrado",
+    "regiao": "João Pessoa",
+    "municipio": "Sobrado",
+    "latitude": -7.143792618539563,
+    "longitude": -35.23727527051851
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Areia de Baraúnas",
+    "regiao": "Patos",
+    "municipio": "Areia de Baraúnas",
+    "latitude": -7.123785710649825,
+    "longitude": -36.94900762024536
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Cacimba de Areia",
+    "regiao": "Patos",
+    "municipio": "Cacimba de Areia",
+    "latitude": -7.128486528897016,
+    "longitude": -37.15646914908103
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Catingueira",
+    "regiao": "Patos",
+    "municipio": "Catingueira",
+    "latitude": -7.125178172854298,
+    "longitude": -37.60762102147299
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Junco do Seridó",
+    "regiao": "Patos",
+    "municipio": "Junco do Seridó",
+    "latitude": -6.995785662782238,
+    "longitude": -36.71602273189088
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São José dos Cordeiros",
+    "regiao": "Serra Branca",
+    "municipio": "São José dos Cordeiros",
+    "latitude": -7.391763619805502,
+    "longitude": -36.80762600489881
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Malta",
+    "regiao": "Patos",
+    "municipio": "Malta",
+    "latitude": -6.906024120261843,
+    "longitude": -37.51968464908417
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Passagem",
+    "regiao": "Patos",
+    "municipio": "Passagem",
+    "latitude": -7.133397914437637,
+    "longitude": -37.05252017606704
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Patos",
+    "regiao": "Patos",
+    "municipio": "Patos",
+    "latitude": -7.024708033839421,
+    "longitude": -37.27850130675366
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Quixaba",
+    "regiao": "Patos",
+    "municipio": "Quixabá",
+    "latitude": -7.031121333654372,
+    "longitude": -37.14883873373982
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Salgadinho",
+    "regiao": "Patos",
+    "municipio": "Salgadinho",
+    "latitude": -7.103124830613638,
+    "longitude": -36.846463633738615
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Santa Luzia",
+    "regiao": "Patos",
+    "municipio": "Santa Luzia",
+    "latitude": -6.872614499555116,
+    "longitude": -36.92271534723513
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Santa Teresinha",
+    "regiao": "Patos",
+    "municipio": "Santa Teresinha",
+    "latitude": -7.083933207266721,
+    "longitude": -37.44364499141031
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São José de Espinharas",
+    "regiao": "Patos",
+    "municipio": "São José de Espinharas",
+    "latitude": -6.843025192650188,
+    "longitude": -37.32389487792066
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São José do Bonfim",
+    "regiao": "Patos",
+    "municipio": "São José do Bonfim",
+    "latitude": -7.162076609940483,
+    "longitude": -37.30846650490218
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São José do Sabugi",
+    "regiao": "Patos",
+    "municipio": "São José do Sabugi",
+    "latitude": -6.773877076232399,
+    "longitude": -36.80036070490801
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São Mamede",
+    "regiao": "Patos",
+    "municipio": "São Mamede",
+    "latitude": -6.926081832795129,
+    "longitude": -37.09750830490576
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Várzea",
+    "regiao": "Patos",
+    "municipio": "Várzea",
+    "latitude": -6.770446720778721,
+    "longitude": -36.991871445577026
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Baraúna",
+    "regiao": "Picuí",
+    "municipio": "Baraúna",
+    "latitude": -6.643232300595164,
+    "longitude": -36.25369550490963
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Barra de Santa Rosa",
+    "regiao": "Picuí",
+    "municipio": "Barra de Santa Rosa",
+    "latitude": -6.72111006066655,
+    "longitude": -36.05911640490868
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Cubati",
+    "regiao": "Picuí",
+    "municipio": "Cubati",
+    "latitude": -6.8625894459171395,
+    "longitude": -36.353029420249115
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Cuité",
+    "regiao": "Picuí",
+    "municipio": "Cuité",
+    "latitude": -6.490135931897385,
+    "longitude": -36.14780072025446
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Frei Martinho",
+    "regiao": "Picuí",
+    "municipio": "Frei Martinho",
+    "latitude": -6.403204717403961,
+    "longitude": -36.45479404909133
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Juazeirinho",
+    "regiao": "Picuí",
+    "municipio": "Juazeirinho",
+    "latitude": -7.068802899951815,
+    "longitude": -36.57563612024599
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Nova Floresta",
+    "regiao": "Picuí",
+    "municipio": "Nova Floresta",
+    "latitude": -6.43871487033997,
+    "longitude": -36.20312892025518
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Nova Palmeira",
+    "regiao": "Picuí",
+    "municipio": "Nova Palmeira",
+    "latitude": -6.6774271992031355,
+    "longitude": -36.41872670512023
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Pedra Lavrada",
+    "regiao": "Picuí",
+    "municipio": "Pedra Lavrada",
+    "latitude": -6.75627010301918,
+    "longitude": -36.46925873719903
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Picuí",
+    "regiao": "Picuí",
+    "municipio": "Picuí",
+    "latitude": -6.510258040835388,
+    "longitude": -36.34485517792543
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São Vicente do Seridó",
+    "regiao": "Picuí",
+    "municipio": "São Vicente do Seridó",
+    "latitude": -6.946563041425717,
+    "longitude": -36.416449120247975
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Sossego",
+    "regiao": "Picuí",
+    "municipio": "Sossêgo",
+    "latitude": -6.767265903340783,
+    "longitude": -36.247113391414835
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Tenório",
+    "regiao": "Picuí",
+    "municipio": "Tenório",
+    "latitude": -6.940013189435429,
+    "longitude": -36.62742234723419
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Cajazeirinhas",
+    "regiao": "Pombal",
+    "municipio": "Cajazeirinhas",
+    "latitude": -6.962011602818442,
+    "longitude": -37.80016779899597
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Condado",
+    "regiao": "Pombal",
+    "municipio": "Condado",
+    "latitude": -6.911252263661308,
+    "longitude": -37.60085657850265
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Lagoa",
+    "regiao": "Pombal",
+    "municipio": "Lagoa",
+    "latitude": -6.589792274062356,
+    "longitude": -37.915274357533455
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Paulista",
+    "regiao": "Pombal",
+    "municipio": "Paulista",
+    "latitude": -6.941561889194786,
+    "longitude": -37.66218044433594
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Pombal",
+    "regiao": "Pombal",
+    "municipio": "Pombal",
+    "latitude": -6.7720559527631385,
+    "longitude": -37.80112964302
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São Bentinho",
+    "regiao": "Pombal",
+    "municipio": "São Bentinho",
+    "latitude": -6.890103948368143,
+    "longitude": -37.72671951128989
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São Domingos",
+    "regiao": "Pombal",
+    "municipio": "São Domingos",
+    "latitude": -6.814893114731302,
+    "longitude": -37.941429519672944
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Vista Serrana",
+    "regiao": "Pombal",
+    "municipio": "Vista Serrana",
+    "latitude": -6.741151373828082,
+    "longitude": -37.568260208518204
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Princesa Isabel",
+    "regiao": "Princesa Isabel",
+    "municipio": "Princesa Isabel",
+    "latitude": -7.735187298597576,
+    "longitude": -37.991616415062516
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Manaíra",
+    "regiao": "Princesa Isabel",
+    "municipio": "Manaíra",
+    "latitude": -7.7059647450784565,
+    "longitude": -38.154818218387064
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "São José de Princesa",
+    "regiao": "Princesa Isabel",
+    "municipio": "São José de Princesa",
+    "latitude": -7.74176397829277,
+    "longitude": -38.09863262023594
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Tavares",
+    "regiao": "Princesa Isabel",
+    "municipio": "Tavares",
+    "latitude": -7.635701218370734,
+    "longitude": -37.878923535580164
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Juru",
+    "regiao": "Princesa Isabel",
+    "municipio": "Juru",
+    "latitude": -7.538856170576018,
+    "longitude": -37.819106362567844
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Água Branca",
+    "regiao": "Princesa Isabel",
+    "municipio": "Água Branca",
+    "latitude": -7.513429221412813,
+    "longitude": -37.64075590674639
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Imaculada",
+    "regiao": "Princesa Isabel",
+    "municipio": "Imaculada",
+    "latitude": -7.390075858623511,
+    "longitude": -37.511196320241375
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Maturéia",
+    "regiao": "Princesa Isabel",
+    "municipio": "Maturéia",
+    "latitude": -7.266774683618447,
+    "longitude": -37.35048670675026
+  },
+  {
+    "tipo": "escritorio",
+    "nome_escritorio": "Teixeira",
+    "regiao": "Princesa Isabel",
+    "municipio": "Teixeira",
+    "latitude": -7.222049299914074,
+    "longitude": -37.25404897606575
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Areia",
+    "regiao": "",
+    "municipio": "Areia",
+    "latitude": -6.968558478348526,
+    "longitude": -35.70279836654663
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Cajazeiras",
+    "regiao": "",
+    "municipio": "Cajazeiras",
+    "latitude": -6.893211417628855,
+    "longitude": -38.54324780253056
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Campina Grande",
+    "regiao": "",
+    "municipio": "Campina Grande",
+    "latitude": -7.261236494147637,
+    "longitude": -35.88755100490076
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Catolé do Rocha",
+    "regiao": "",
+    "municipio": "Catolé do Rocha",
+    "latitude": -6.341415766693885,
+    "longitude": -37.745135776078264
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Guarabira",
+    "regiao": "",
+    "municipio": "Guarabira",
+    "latitude": -6.846710337415403,
+    "longitude": -35.488137149085055
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Itabaiana",
+    "regiao": "",
+    "municipio": "Itabaiana",
+    "latitude": -7.355728115292923,
+    "longitude": -35.43478382847572
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Itaporanga",
+    "regiao": "",
+    "municipio": "Itaporanga",
+    "latitude": -7.31767094659068,
+    "longitude": -38.14221507791386
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "João Pessoa",
+    "regiao": "",
+    "municipio": "João Pessoa",
+    "latitude": -7.101092515632157,
+    "longitude": -34.84766945231799
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Patos",
+    "regiao": "",
+    "municipio": "Patos",
+    "latitude": -7.02813121788658,
+    "longitude": -37.277391320246736
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Picuí",
+    "regiao": "",
+    "municipio": "Picuí",
+    "latitude": -6.508302439965524,
+    "longitude": -36.347536033747204
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Pombal",
+    "regiao": "",
+    "municipio": "Pombal",
+    "latitude": -6.772122397743634,
+    "longitude": -37.80098077607217
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Princesa Isabel",
+    "regiao": "",
+    "municipio": "Princesa Isabel",
+    "latitude": -7.727669132925873,
+    "longitude": -37.99590653557875
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Serra Branca",
+    "regiao": "",
+    "municipio": "Serra Branca",
+    "latitude": -7.482257855542758,
+    "longitude": -36.6601313048975
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Solânea",
+    "regiao": "",
+    "municipio": "Solânea",
+    "latitude": -6.7618086315305925,
+    "longitude": -35.65693622269927
+  },
+  {
+    "tipo": "regional",
+    "nome_escritorio": "Sousa",
+    "regiao": "",
+    "municipio": "Sousa",
+    "latitude": -6.7621521917852565,
+    "longitude": -38.22928114821192
+  }
+]
