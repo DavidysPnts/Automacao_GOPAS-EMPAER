@@ -5,7 +5,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from playwright.sync_api import Page, sync_playwright
 
-CAMINHO_SAIDA_PADRAO = Path("data/escritorios_empaer.json")
+CAMINHO_SAIDA_PADRAO = Path("data/referencia/escritorios_empaer.json")
 
 def _ler_campo_primefaces(page: Page, rotulo: str) -> str:
     """Lê o valor do <input> associado a um rótulo float-label do PrimeFaces."""
