@@ -4,6 +4,7 @@ from src.validacao_atendimento import (
     auditar_campos_sim_nao,
     auditar_evidencias,
     eh_metodo_sefaz,
+    eh_metodo_simplificado,
 )
 
 
@@ -14,9 +15,15 @@ def test_eh_metodo_sefaz():
     assert eh_metodo_sefaz("Visita Técnica Rotineira") is False
     assert eh_metodo_sefaz("") is False
 
+def test_eh_metodo_simplificado():
+    assert eh_metodo_simplificado("Beneficiário não encontrado (SEFAZ)") is True
+    assert eh_metodo_simplificado("BENEFICIARIO NAO ENCONTRADO (SEFAZ)") is True
+    assert eh_metodo_simplificado("Acessou a propriedade (SEFAZ)") is False
+    assert eh_metodo_simplificado("Sem acesso a propriedade (SEFAZ)") is False
 
 def test_auditar_campos_obrigatorios():
     atendimento_completo = {
+        "metodo": "Acessou a propriedade (SEFAZ)",
         "atividade_produtiva": "297",
         "codigo_cliente": "1/123456-7",
         "tem_isencao_icms": "Sim",
@@ -32,6 +39,23 @@ def test_auditar_campos_obrigatorios():
     assert len(erros) == 2
     assert "Campo obrigatório 'outorga_agua' em branco" in erros
     assert "Campo obrigatório 'tarifa_verde' em branco" in erros
+
+def test_auditar_atendimento_simplificado_regras_reduzidas():
+    simplificado_valido = {
+        "metodo": "Beneficiário não encontrado (SEFAZ)",
+        "codigo_cliente": "584588",
+        "data_atendimento": "15/03/2026",
+        "tem_foto_medidor": False,
+        "tem_foto_conta": False,
+    }
+    assert auditar_campos_obrigatorios(simplificado_valido) == []
+    assert auditar_campos_sim_nao(simplificado_valido) == []
+    assert auditar_atividade_produtiva(simplificado_valido) == []
+    assert auditar_evidencias(simplificado_valido) == []
+
+    simplificado_sem_uc = dict(simplificado_valido, codigo_cliente="")
+    erros = auditar_campos_obrigatorios(simplificado_sem_uc)
+    assert erros == ["Campo obrigatório 'codigo_cliente' em branco"]
 
 def test_auditar_campos_sim_nao():
     # Variações aceitas de Sim/Não (com ou sem acento e caixa alta/baixa)

@@ -1,4 +1,6 @@
 from src.auditoria import (
+    MSG_COORDENADA_DUPLICADA,
+    aplicar_regra_coordenadas_duplicadas,
     aplicar_regra_duplicidade_uf,
     auditar_registro,
     processar_lote_auditoria,
@@ -38,6 +40,26 @@ def test_auditar_registro_aprovado():
     assert res["_mes_atendimento"] == "2026-03"
     assert res["OBSERVAÇÃO"] == "Produtor regularizado."
     assert res["MOTIVO_QUARENTENA"] == ""
+
+def test_auditar_registro_simplificado_aprovado_e_sem_coordenada():
+    linha = {"UC DO CLIENTE": "5845880", "CPF/CNPJ": "11122233344"}
+    atend_simplificado = {
+        "codigo_atendimento": "900123",
+        "metodo": "Beneficiário não encontrado (SEFAZ)",
+        "codigo_cliente": "1/5845880-1",
+        "data_atendimento": "12/03/2026",
+        "coordenadas": (-7.2500, -35.1000),
+        "observacao": "Residência abandonada.",
+    }
+
+    res_ok = auditar_registro(linha, {"existe": False}, {}, [atend_simplificado])
+    assert res_ok["aprovado"] is True
+    assert res_ok["OBSERVAÇÃO"] == "Residência abandonada."
+
+    atend_sem_coord = dict(atend_simplificado, coordenadas=None)
+    res_erro = auditar_registro(linha, {"existe": False}, {}, [atend_sem_coord])
+    assert res_erro["aprovado"] is False
+    assert "Atendimento registrado sem coordenadas geográficas" in res_erro["MOTIVO_QUARENTENA"]
 
 def test_auditar_registro_sem_atendimento_sefaz():
     linha = {"UC DO CLIENTE": "123456", "CPF/CNPJ": "11122233344"}
@@ -117,6 +139,39 @@ def test_aplicar_regra_duplicidade_uf():
     assert processados[2]["_pintar_uf_azul"] is False
     assert processados[3]["CADASTRO UNIDADE FAMILIAR"] == 0
     assert processados[3]["_pintar_uf_azul"] is False
+
+def test_aplicar_regra_coordenadas_duplicadas_entre_beneficiarios_distintos():
+    coord_repetida = (-7.25001, -35.10001)
+    itens = [
+        {
+            "linha_planilha": {"UC DO CLIENTE": "1000011", "CPF/CNPJ": "11122233344"},
+            "dados_uf": {"existe": True},
+            "dados_beneficiario": {},
+            "atendimentos": [dict(_atendimento_base_valido(), codigo_cliente="1/1000011-0", coordenadas=coord_repetida)],
+        },
+        {
+            "linha_planilha": {"UC DO CLIENTE": "1000022", "CPF/CNPJ": "55566677788"},
+            "dados_uf": {"existe": True},
+            "dados_beneficiario": {},
+            "atendimentos": [dict(_atendimento_base_valido(), codigo_cliente="1/1000022-0", coordenadas=coord_repetida)],
+        },
+        # Mesma coordenada repetida para o MESMO CPF (2ª UC do 1º produtor) não deve gerar erro extra
+        {
+            "linha_planilha": {"UC DO CLIENTE": "1000033", "CPF/CNPJ": "11122233344"},
+            "dados_uf": {"existe": True},
+            "dados_beneficiario": {},
+            "atendimentos": [dict(_atendimento_base_valido(), codigo_cliente="1/1000033-0", coordenadas=coord_repetida)],
+        },
+    ]
+
+    saida = processar_lote_auditoria(itens)
+    assert all(reg["aprovado"] is False for reg in saida)
+    assert all(MSG_COORDENADA_DUPLICADA in reg["MOTIVO_QUARENTENA"] for reg in saida)
+
+    # Caso apenas um mesmo CPF repita coordenada nas suas próprias UCs (sem outro CPF), deve aprovar
+    mesmo_cpf_apenas = [itens[0], itens[2]]
+    saida_mesmo_cpf = processar_lote_auditoria(mesmo_cpf_apenas)
+    assert all(reg["aprovado"] is True for reg in saida_mesmo_cpf)
 
 def test_processar_lote_auditoria_insere_substituto_na_mesma_uc():
     linha_titular = {
