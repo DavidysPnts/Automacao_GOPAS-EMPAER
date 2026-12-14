@@ -14,6 +14,7 @@ from src.validacao_uc import validar_uc
 
 METODO_ACESSOU_PROPRIEDADE = "acessou a propriedade (sefaz)"
 MSG_ATENDIMENTO_NAO_ENCONTRADO = "Nenhum atendimento (SEFAZ) encontrado para esta UC"
+MSG_COORDENADA_DUPLICADA = "Coordenada de atendimento duplicada entre beneficiários distintos"
 
 def _consolidar_observacao(obs_original: str | None, erros: list[str]) -> str:
     """Preserva a observação original do atendimento e concatena os erros encontrados."""
@@ -65,6 +66,7 @@ def auditar_registro(
 
     # 3. Preenche dados do atendimento encontrado
     resultado["ATENDIMENTO"] = limpar_id(atendimento_alvo.get("codigo_atendimento"))
+    resultado["_coord_atendimento"] = atendimento_alvo.get("coordenadas")
     data_atend = parse_data(atendimento_alvo.get("data_atendimento"))
     if data_atend:
         resultado["_mes_atendimento"] = f"{data_atend.year}-{data_atend.month:02d}"
@@ -88,6 +90,8 @@ def auditar_registro(
         obs_limpa = "Falta UF."
 
     # 6. Consolida observação e define roteamento
+    resultado["_obs_base"] = obs_limpa
+    resultado["_erros"] = list(erros)
     resultado["OBSERVAÇÃO"] = _consolidar_observacao(obs_limpa, erros)
     resultado["MOTIVO_QUARENTENA"] = " | ".join(erros)
     resultado["aprovado"] = len(erros) == 0
@@ -153,7 +157,8 @@ def processar_lote_auditoria(
     1. Audita cada linha original;
     2. Se a observação indicar falecimento/substituição e o substituto possuir atendimento
        na mesma UC, insere a linha auditada do substituto logo abaixo do titular;
-    3. Aplica a regra de deduplicação de Unidade Familiar no lote expandido.
+    3. Aplica a regra de deduplicação de Unidade Familiar no lote expandido;
+    4. Detecta coordenadas de atendimento repetidas entre beneficiários (CPFs) distintos.
     """
     registros_expandidos: list[dict] = []
 
@@ -194,7 +199,8 @@ def processar_lote_auditoria(
         if registro_sub is not None:
             registros_expandidos.append(registro_sub)
 
-    return aplicar_regra_duplicidade_uf(registros_expandidos)
+    registros_com_uf = aplicar_regra_duplicidade_uf(registros_expandidos)
+    return aplicar_regra_coordenadas_duplicadas(registros_com_uf)
 
 def aplicar_regra_duplicidade_uf(registros_auditados: list[dict]) -> list[dict]:
     """
@@ -222,6 +228,45 @@ def aplicar_regra_duplicidade_uf(registros_auditados: list[dict]) -> list[dict]:
             item["CADASTRO UNIDADE FAMILIAR"] = 0
             item["_pintar_uf_azul"] = False
 
+        saida.append(item)
+
+    return saida
+
+def aplicar_regra_coordenadas_duplicadas(registros_auditados: list[dict]) -> list[dict]:
+    """
+    Identifica coordenadas de atendimento idênticas (arredondadas a 5 casas decimais, ~1m)
+    registradas para CPFs/CNPJs distintos no mesmo lote e sinaliza inconsistência em todos os envolvidos.
+    """
+    cpfs_por_coord: dict[tuple[float, float], set[str]] = {}
+
+    for reg in registros_auditados:
+        coord = reg.get("_coord_atendimento")
+        cpf = limpar_cpf_cnpj(reg.get("CPF/CNPJ"))
+        if coord and len(coord) == 2 and coord[0] is not None and coord[1] is not None and cpf:
+            chave_coord = (round(float(coord[0]), 5), round(float(coord[1]), 5))
+            cpfs_por_coord.setdefault(chave_coord, set()).add(cpf)
+
+    coords_duplicadas = {
+        chave for chave, cpfs in cpfs_por_coord.items() if len(cpfs) > 1
+    }
+
+    if not coords_duplicadas:
+        return [dict(reg) for reg in registros_auditados]
+
+    saida: list[dict] = []
+    for reg in registros_auditados:
+        item = dict(reg)
+        coord = item.get("_coord_atendimento")
+        if coord and len(coord) == 2 and coord[0] is not None and coord[1] is not None:
+            chave_coord = (round(float(coord[0]), 5), round(float(coord[1]), 5))
+            if chave_coord in coords_duplicadas:
+                erros = list(item.get("_erros", []))
+                if MSG_COORDENADA_DUPLICADA not in erros:
+                    erros.append(MSG_COORDENADA_DUPLICADA)
+                item["_erros"] = erros
+                item["OBSERVAÇÃO"] = _consolidar_observacao(item.get("_obs_base"), erros)
+                item["MOTIVO_QUARENTENA"] = " | ".join(erros)
+                item["aprovado"] = False
         saida.append(item)
 
     return saida
