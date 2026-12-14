@@ -4,6 +4,10 @@ from functools import lru_cache
 from pathlib import Path
 from src.config import (
     CAMINHO_ESCRITORIOS_JSON,
+    PB_LAT_MAX,
+    PB_LAT_MIN,
+    PB_LON_MAX,
+    PB_LON_MIN,
     RAIO_ESCRITORIO_METROS,
     RAIO_TOLERANCIA_METROS,
 )
@@ -28,6 +32,15 @@ def calcular_distancia_metros(lat1: float, lon1: float, lat2: float, lon2: float
 
     # Converte o valor 'a' no ângulo central (via arco-tangente) e multiplica pelo raio da Terra para obter metros
     return 2 * raio_terra_m * math.atan2(math.sqrt(a), math.sqrt(1 - a))
+
+def coordenada_dentro_paraiba(coord: tuple[float, float] | None) -> bool:
+    """Verifica se a coordenada (latitude, longitude) está dentro do bounding box da Paraíba."""
+    if not coord or len(coord) != 2:
+        return False
+    lat, lon = coord[0], coord[1]
+    if lat is None or lon is None:
+        return False
+    return (PB_LAT_MIN <= lat <= PB_LAT_MAX) and (PB_LON_MIN <= lon <= PB_LON_MAX)
 
 @lru_cache(maxsize=1)
 def carregar_escritorios_empaer(
@@ -86,41 +99,60 @@ def auditar_geolocalizacao(
 ) -> list[str]:
     """
     Valida a geolocalização da propriedade e do atendimento:
-    1. Verifica se o atendimento ou a propriedade coincidem com um escritório/regional da EMPAER.
-    2. Caso o beneficiário possua propriedade cadastrada, verifica se o atendimento ocorreu
+    1. Exige que o atendimento possua coordenadas válidas dentro do território da Paraíba.
+    2. Caso haja propriedade cadastrada, valida se sua coordenada está dentro da Paraíba.
+    3. Verifica se o atendimento ou a propriedade coincidem com um escritório/regional da EMPAER.
+    4. Caso o beneficiário possua propriedade cadastrada, verifica se o atendimento ocorreu
        dentro do raio de tolerância da propriedade.
     """
     inconsistencias: list[str] = []
 
-    esc_atendimento = verificar_proximidade_escritorio(
-        coord_atendimento, escritorios=escritorios, raio_escritorio=raio_escritorio
-    )
-    if esc_atendimento:
-        rotulo_tipo = "Regional" if esc_atendimento.get("tipo") == "regional" else "Escritório"
-        inconsistencias.append(
-            f"Atendimento registrado próximo a unidade da EMPAER "
-            f"({rotulo_tipo} {esc_atendimento['nome_escritorio']}: "
-            f"{esc_atendimento['distancia_metros']:.0f}m, limite: {raio_escritorio:.0f}m)"
-        )
-
-    esc_propriedade = verificar_proximidade_escritorio(
-        coord_propriedade, escritorios=escritorios, raio_escritorio=raio_escritorio
-    )
-    if esc_propriedade:
-        rotulo_tipo = "Regional" if esc_propriedade.get("tipo") == "regional" else "Escritório"
-        inconsistencias.append(
-            f"Propriedade cadastrada próxima a unidade da EMPAER "
-            f"({rotulo_tipo} {esc_propriedade['nome_escritorio']}: "
-            f"{esc_propriedade['distancia_metros']:.0f}m, limite: {raio_escritorio:.0f}m)"
-        )
-
-    if not coord_propriedade:
-        return inconsistencias
-
     if not coord_atendimento:
+        inconsistencias.append("Atendimento registrado sem coordenadas geográficas")
+        atendimento_valido = False
+    elif not coordenada_dentro_paraiba(coord_atendimento):
         inconsistencias.append(
-            "Beneficiário possui propriedade cadastrada, mas atendimento está sem coordenadas"
+            f"Coordenada do atendimento fora dos limites geográficos da Paraíba "
+            f"({coord_atendimento[0]}, {coord_atendimento[1]})"
         )
+        atendimento_valido = False
+    else:
+        atendimento_valido = True
+
+    if coord_propriedade and not coordenada_dentro_paraiba(coord_propriedade):
+        inconsistencias.append(
+            f"Coordenada da propriedade fora dos limites geográficos da Paraíba "
+            f"({coord_propriedade[0]}, {coord_propriedade[1]})"
+        )
+        propriedade_valida = False
+    else:
+        propriedade_valida = bool(coord_propriedade)
+
+    if atendimento_valido:
+        esc_atendimento = verificar_proximidade_escritorio(
+            coord_atendimento, escritorios=escritorios, raio_escritorio=raio_escritorio
+        )
+        if esc_atendimento:
+            rotulo_tipo = "Regional" if esc_atendimento.get("tipo") == "regional" else "Escritório"
+            inconsistencias.append(
+                f"Atendimento registrado próximo a unidade da EMPAER "
+                f"({rotulo_tipo} {esc_atendimento['nome_escritorio']}: "
+                f"{esc_atendimento['distancia_metros']:.0f}m, limite: {raio_escritorio:.0f}m)"
+            )
+
+    if propriedade_valida:
+        esc_propriedade = verificar_proximidade_escritorio(
+            coord_propriedade, escritorios=escritorios, raio_escritorio=raio_escritorio
+        )
+        if esc_propriedade:
+            rotulo_tipo = "Regional" if esc_propriedade.get("tipo") == "regional" else "Escritório"
+            inconsistencias.append(
+                f"Propriedade cadastrada próxima a unidade da EMPAER "
+                f"({rotulo_tipo} {esc_propriedade['nome_escritorio']}: "
+                f"{esc_propriedade['distancia_metros']:.0f}m, limite: {raio_escritorio:.0f}m)"
+            )
+
+    if not propriedade_valida or not atendimento_valido:
         return inconsistencias
 
     distancia = calcular_distancia_metros(
