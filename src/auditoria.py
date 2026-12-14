@@ -66,6 +66,7 @@ def auditar_registro(
 
     # 3. Preenche dados do atendimento encontrado
     resultado["ATENDIMENTO"] = limpar_id(atendimento_alvo.get("codigo_atendimento"))
+    resultado["_coord_atendimento"] = atendimento_alvo.get("coordenadas")
     data_atend = parse_data(atendimento_alvo.get("data_atendimento"))
     if data_atend:
         resultado["_mes_atendimento"] = f"{data_atend.year}-{data_atend.month:02d}"
