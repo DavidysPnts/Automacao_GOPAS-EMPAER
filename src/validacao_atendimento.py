@@ -1,3 +1,4 @@
+import re
 from src.config import (
     CAMPOS_OBRIGATORIOS_ATENDIMENTO,
     CAMPOS_OBRIGATORIOS_SIMPLIFICADO,
@@ -49,8 +50,10 @@ def auditar_campos_sim_nao(atendimento: dict) -> list[str]:
 
 def auditar_atividade_produtiva(atendimento: dict, culturas_validas: set[str] = IDS_CULTURAS_ELEGIVEIS) -> list[str]:
     """
-    Valida se a atividade produtiva foi informada e se o ID existe na tabela de culturas elegíveis (IDS_CULTURAS_ELEGIVEIS).
-    Nota: O valor '0' é preenchido pelo extensionista quando o beneficiário não possui atividade produtiva ( ex.: aposentado rural) e é válido.
+    Valida se a atividade produtiva foi informada e se todos os IDs informados existem na tabela
+    de culturas elegíveis (IDS_CULTURAS_ELEGIVEIS). Suporta múltiplos IDs separados por espaço,
+    vírgula, barra ou ponto-e-vírgula (ex.: '15 255 210').
+    Nota: O valor '0' é preenchido quando o beneficiário não possui atividade produtiva e é válido.
     """
     if eh_metodo_simplificado(atendimento.get("metodo", "")):
         return []
@@ -59,17 +62,24 @@ def auditar_atividade_produtiva(atendimento: dict, culturas_validas: set[str] = 
     if atividade is None or str(atividade).strip() == "":
         return []  # Já capturado pelos campos obrigatórios
 
-    atividade_limpa = limpar_id(atividade)
-    if not atividade_limpa:
+    texto_limpo = str(atividade).strip()
+    if texto_limpo.endswith(".0"):
+        texto_limpo = texto_limpo[:-2]
+
+    ids_encontrados = re.findall(r"\d+", texto_limpo)
+    if not ids_encontrados:
         return [f"Atividade produtiva inválida ({atividade})"]
 
-    if atividade_limpa == "0":
+    if ids_encontrados == ["0"]:
         return []
 
-    if atividade_limpa not in culturas_validas:
-        return [f"ID de cultura inexistente ou não elegível ({atividade_limpa})"]
+    erros = []
+    for raw_id in ids_encontrados:
+        id_limpo = limpar_id(raw_id)
+        if id_limpo == "0" or id_limpo not in culturas_validas:
+            erros.append(f"ID de cultura inexistente ou não elegível ({id_limpo or raw_id})")
 
-    return []
+    return erros
 
 def auditar_evidencias(atendimento: dict) -> list[str]:
     """
