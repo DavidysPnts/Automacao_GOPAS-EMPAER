@@ -3,3 +3,4 @@ openpyxl
 pytest
 playwright
 python-dotenvpdfplumber
+pdfplumber
