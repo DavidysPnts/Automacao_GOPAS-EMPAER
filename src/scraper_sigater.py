@@ -38,27 +38,12 @@ def _parse_coordenada_decimal(valor: str | None) -> float | None:
     except ValueError:
         return None
 
-
-def _extrair_coords_de_url(url: str) -> tuple[float, float] | None:
-    """Extrai (latitude, longitude) de URLs do Google Maps (?q=lat,lon, /@lat,lon ou /place/lat,lon)."""
-    if not url:
-        return None
-    match = re.search(r"(?:[?&](?:q|ll|query|destination)=|/@|/place/)(-?\d+\.\d+),\s*(-?\d+\.\d+)", url)
-    if not match:
-        return None
-    try:
-        return (float(match.group(1)), float(match.group(2)))
-    except ValueError:
-        return None
-
-
 def _formatar_cpf_mascara(cpf_limpo: str) -> str:
     """Formata 11 dígitos para '000.000.000-00'."""
     digitos = limpar_cpf_cnpj(cpf_limpo)
     if len(digitos) != 11:
         return digitos
     return f"{digitos[:3]}.{digitos[3:6]}.{digitos[6:9]}-{digitos[9:]}"
-
 
 class SigaterScraper:
     """
@@ -341,48 +326,12 @@ class SigaterScraper:
         self._aguardar_ficha_beneficiario()
         return coords
 
-    def _extrair_coordenadas_atendimento_atual(self) -> tuple[float, float] | None:
-        """
-        Clica no botão com ícone `.pi-map-marker` (`formulario:j_idt51`), aguarda o Google Maps
-        resolver a URL com as coordenadas decimais e extrai (lat, lon).
-        """
-        assert self.page is not None
-        assert self._context is not None
-
-        btn_mapa = self.page.locator("button:has(.pi-map-marker):not([disabled])").first
-        if btn_mapa.count() > 0:
-            aba_maps = None
-            try:
-                with self._context.expect_page(timeout=8000) as nova_aba_info:
-                    btn_mapa.click()
-                aba_maps = nova_aba_info.value
-
-                try:
-                    aba_maps.wait_for_url(re.compile(r"-?\d+\.\d+,\s*-?\d+\.\d+"), timeout=8000)
-                except PlaywrightTimeoutError:
-                    aba_maps.wait_for_load_state("networkidle", timeout=5000)
-
-                coords = _extrair_coords_de_url(aba_maps.url)
-                if not coords:
-                    coords = _extrair_coords_de_url(aba_maps.content())
-
-                aba_maps.close()
-                self.page.evaluate("() => { const f = document.querySelector('#formulario'); if (f) f.target = ''; }")
-                if coords:
-                    return coords
-            except Exception:
-                if aba_maps and not aba_maps.is_closed():
-                    aba_maps.close()
-                self.page.evaluate("() => { const f = document.querySelector('#formulario'); if (f) f.target = ''; }")
-
-        return self._ler_lat_lon_visivel()
-
     def _extrair_detalhes_atendimento_aberto(self, metodo_linha: str, data_linha: str, id_linha: str) -> dict:
         """Extrai todos os campos auditáveis de um Atendimento aberto na tela."""
         assert self.page is not None
         self.page.wait_for_selector("text=/Atividades Cadastradas|Orientação Técnica|Observação/i", timeout=10000)
 
-        coordenadas = self._extrair_coordenadas_atendimento_atual()
+        coordenadas = None
 
         observacao = ""
         obs_locator = self.page.locator("label:has-text('Observação')").locator("..").locator("textarea, input").first
