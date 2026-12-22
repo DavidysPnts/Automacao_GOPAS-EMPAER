@@ -1,3 +1,4 @@
+from src.extrator_pdf import preencher_coordenadas_atendimentos
 from collections.abc import Callable
 from src.config import IDS_CULTURAS_ELEGIVEIS
 from src.extracao_substituicao import extrair_dados_substituto
@@ -24,7 +25,6 @@ def _consolidar_observacao(obs_original: str | None, erros: list[str]) -> str:
     if erros:
         partes.append(" | ".join(erros))
     return " - ".join(partes)
-
 
 def auditar_registro(
     linha_planilha: dict,
@@ -151,6 +151,7 @@ def processar_lote_auditoria(
     itens_lote: list[dict],
     consultar_substituto_fn: Callable[[str], tuple[dict, dict, list[dict]] | None] | None = None,
     culturas_validas: set[str] = IDS_CULTURAS_ELEGIVEIS,
+    mapa_coords: dict[str, tuple[float, float]] | None = None,
 ) -> list[dict]:
     """
     Executa a auditoria em lote:
@@ -164,11 +165,15 @@ def processar_lote_auditoria(
 
     for item in itens_lote:
         linha = item["linha_planilha"]
+        atendimentos_titular = item.get("atendimentos", [])
+        if mapa_coords:
+            preencher_coordenadas_atendimentos(atendimentos_titular, mapa_coords)
+
         registro_titular = auditar_registro(
             linha_planilha=linha,
             dados_uf=item.get("dados_uf", {}),
             dados_beneficiario=item.get("dados_beneficiario", {}),
-            atendimentos=item.get("atendimentos", []),
+            atendimentos=atendimentos_titular,
             culturas_validas=culturas_validas,
         )
         registros_expandidos.append(registro_titular)
@@ -188,6 +193,9 @@ def processar_lote_auditoria(
             continue
 
         dados_uf_sub, dados_benef_sub, atendimentos_sub = contexto_sub
+        if mapa_coords:
+            preencher_coordenadas_atendimentos(atendimentos_sub, mapa_coords)
+
         registro_sub = gerar_registro_substituto(
             linha_titular=registro_titular,
             dados_substituto_extraidos=dados_sub,
