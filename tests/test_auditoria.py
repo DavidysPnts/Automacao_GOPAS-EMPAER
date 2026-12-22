@@ -274,3 +274,28 @@ def test_processar_lote_auditoria_ignora_substituto_de_outra_uc():
     assert len(saida) == 1
     assert saida[0]["CPF/CNPJ"] == "11122233396"
     assert "Falecido." in saida[0]["OBSERVAÇÃO"]
+
+def test_processar_lote_auditoria_preenche_coordenadas_pdf():
+    atend_sem_coord = dict(
+        _atendimento_base_valido(),
+        codigo_atendimento="112656",
+        coordenadas=None,
+    )
+
+    item = {
+        "linha_planilha": {
+            "UC DO CLIENTE": "123456",
+            "NOME/RAZÃO SOCIAL": "PRODUTOR TESTE",
+            "CPF/CNPJ": "11122233344",
+        },
+        "dados_uf": {"existe": True, "extensionista": "Maria Técnica"},
+        "dados_beneficiario": {"coordenadas": (-7.47214, -37.671463)},
+        "atendimentos": [atend_sem_coord],
+    }
+
+    mapa_coords = {"112656": (-7.47214, -37.671463)}
+    saida = processar_lote_auditoria([item], mapa_coords=mapa_coords)
+
+    assert len(saida) == 1
+    assert saida[0]["_coord_atendimento"] == (-7.47214, -37.671463)
+    assert saida[0]["aprovado"] is True
