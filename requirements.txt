@@ -2,4 +2,4 @@ pandas
 openpyxl
 pytest
 playwright
-python-dotenv
+python-dotenvpdfplumber
