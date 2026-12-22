@@ -6,7 +6,7 @@ import pdfplumber
 IDX_ID = 7
 IDX_LAT = 11
 IDX_LON = 12
-CACHE_PADRAO = Path("data/cache_coords.json")
+CACHE_PADRAO = Path("data/referencia/cache_coords.json")
 
 def _limpar_id_atendimento(valor: str | None) -> str:
     if not valor:

@@ -27,6 +27,6 @@ data/output/*
 .pytest_cache/
 
 # Cache de coordenadas extraidas dos PDFs
-data/cache_coords.json
+data/referencia/cache_coords.json
 data/relatorios_pdf/*
 !data/relatorios_pdf/.gitkeep
